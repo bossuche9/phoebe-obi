@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Patient Growth OS™ Design System */
+
+@layer base {
+  :root {
+    /* AI Agency Brand Colors - Modern Tech Focused */
+    --primary: 258 90% 66%;                       /* #6366F1 - Bright Purple */
+    --primary-dark: 258 90% 55%;                  /* #4F46E5 - Darker Purple */
+    --secondary: 207 100% 50%;                    /* #0EA5E9 - Bright Blue */
+    --secondary-dark: 207 89% 40%;                /* #0284C7 - Darker Blue */
+    --ink: 222 84% 5%;                            /* #0F0F23 - Deep Dark Blue */
+    --black: 220 13% 7%;                          /* #0C0D12 - Near Black */
+    --off-white: 240 5% 98%;                      /* #F8FAFC - Clean White */
+    --surface: 220 14% 96%;                       /* #F1F5F9 - Light Surface */
+    --surface-alt: 220 13% 91%;                   /* #E2E8F0 - Alt Surface */
+    --divider: 220 13% 87%;                       /* #CBD5E1 - Divider */
+
+    /* Base system colors */
+    --background: 240 5% 98%;                     /* #F8FAFC */
+    --foreground: 220 13% 7%;                     /* #0C0D12 */
+
+    --card: 0 0% 100%;                            /* White */
+    --card-foreground: 220 13% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 7%;
+
+    --primary-foreground: 0 0% 100%;
+
+    --secondary-foreground: 220 13% 7%;
+
+    --muted: 220 13% 91%;                         /* #E2E8F0 */
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 258 90% 66%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;                        /* #CBD5E1 */
+    --input: 220 13% 87%;
+    --ring: 258 90% 66%;
+
+    /* Typography Scale */
+    --font-display-xl: clamp(36px, 5vw, 60px);
+    --font-h1: clamp(32px, 4vw, 48px);
+    --font-h2: clamp(26px, 3vw, 36px);
+    --font-h3: clamp(22px, 2.2vw, 28px);
+    --font-body-lg: 18px;
+    --font-body: 16px;
+    --font-caption: 14px;
+
+    /* Radii */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-soft: 0 6px 20px rgba(0,0,0,0.08);
+    --shadow-elevated: 0 10px 30px rgba(0,0,0,0.12);
+    --shadow-button: 0 6px 18px rgba(99,102,241,0.25);
+    --shadow-premium: 0 20px 40px rgba(99,102,241,0.15);
+
+    /* Sidebar (keep existing) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+/* Typography System */
+@layer components {
+  .font-heading {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    line-height: 1.1;
+  }
+  
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.08;
+  }
+  
+  .font-body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* Heading Sizes */
+  .text-display-xl { font-size: var(--font-display-xl); }
+  .text-h1 { font-size: var(--font-h1); }
+  .text-h2 { font-size: var(--font-h2); }
+  .text-h3 { font-size: var(--font-h3); }
+  .text-body-lg { font-size: var(--font-body-lg); }
+  .text-caption { font-size: var(--font-caption); }
+
+  /* Semantic Text Colors */
+  .text-ink { color: hsl(220 13% 7%); }
+  .text-muted-light { color: hsl(220 9% 46%); }
+  .text-muted-dark { color: hsl(220 9% 90%); }
+  
+  /* Background Utilities */
+  .bg-surface { background-color: hsl(210 20% 98%); }
+  .bg-surface-alt { background-color: hsl(214 32% 91%); }
+  .bg-primary-dark { background-color: hsl(212 67% 11%); }
+  
+  /* Gold Accent Line */
+  .gold-accent-line {
+    height: 1px;
+    width: 6rem;
+    margin: 0 auto;
+    background: linear-gradient(90deg, transparent, hsl(45 69% 53% / 0.4), transparent);
+  }
+  
+  /* Section Spacing */
+  .section-padding-sm { padding: 4rem 1.5rem; }
+  .section-padding { padding: 6rem 1.5rem; }
+  .section-padding-lg { padding: 7.5rem 1.5rem; }
+  
+  @media (min-width: 768px) {
+    .section-padding-sm { padding: 5rem 2rem; }
+    .section-padding { padding: 6rem 2rem; }
+    .section-padding-lg { padding: 7.5rem 2rem; }
+  }
+  
+  @media (min-width: 1024px) {
+    .section-padding-sm { padding: 6rem 2rem; }
+    .section-padding { padding: 7.5rem 2rem; }
+    .section-padding-lg { padding: 9rem 2rem; }
+  }
+}

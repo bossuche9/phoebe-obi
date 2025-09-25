@@ -1,0 +1,97 @@
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Phone, ArrowRight } from 'lucide-react';
+
+const Footer = () => {
+  const handleNavClick = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleCTAClick = () => {
+    const element = document.querySelector('#cta');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <footer className="bg-ink text-white py-16 px-6 md:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-4 gap-8 mb-12">
+          {/* Brand */}
+          <div className="md:col-span-1">
+            <div className="text-white font-bold text-2xl tracking-wide mb-4">
+              Evolve with AI
+            </div>
+            <p className="text-white/80 leading-relaxed">
+              AI-powered revenue desk solutions that help B2B SaaS companies generate predictable demo flow and scale ARR.
+            </p>
+          </div>
+          
+          {/* Navigation */}
+          <div className="md:col-span-1">
+            <h4 className="text-white font-semibold mb-4">Solutions</h4>
+            <div className="space-y-3">
+              <button
+                onClick={() => handleNavClick('#solutions')}
+                className="block text-white/80 hover:text-white transition-colors"
+              >
+                AI Revenue Desk
+              </button>
+              <button
+                onClick={() => handleNavClick('#transformation')}
+                className="block text-white/80 hover:text-white transition-colors"
+              >
+                Results
+              </button>
+            </div>
+          </div>
+          
+          {/* Company */}
+          <div className="md:col-span-1">
+            <h4 className="text-white font-semibold mb-4">Company</h4>
+            <div className="space-y-3">
+              <button
+                onClick={() => handleNavClick('#why-us')}
+                className="block text-white/80 hover:text-white transition-colors"
+              >
+                Why Evolve with AI
+              </button>
+              <button
+                onClick={() => handleNavClick('#who-for')}
+                className="block text-white/80 hover:text-white transition-colors"
+              >
+                Who It's For
+              </button>
+            </div>
+          </div>
+          
+          {/* CTA */}
+          <div className="md:col-span-1">
+            <h4 className="text-white font-semibold mb-4">Get Started</h4>
+            <Button 
+              onClick={handleCTAClick}
+              size="default"
+              className="bg-white text-ink hover:bg-white/95 rounded-[22px] w-full"
+            >
+              <Phone className="mr-2 h-4 w-4" />
+              Book Free SaaS Growth Audit
+            </Button>
+          </div>
+        </div>
+        
+        {/* Bottom */}
+        <div className="border-t border-white/20 pt-8 text-center">
+          <p className="text-white/60">
+            © 2024 Evolve with AI. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
