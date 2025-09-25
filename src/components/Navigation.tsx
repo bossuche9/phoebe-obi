@@ -66,14 +66,14 @@ const Navigation = () => {
         <div className="flex items-center justify-between py-4 md:py-5">
           {/* Brand */}
             <div className="text-white font-bold text-xl tracking-wide">
-              Evolve with AI
+              Phoebe AI Solutions
             </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {[
-              { label: "Solutions", href: "#solutions" },
-              { label: "Why Us", href: "#why-us" },
+              { label: "AI Solutions", href: "#solutions" },
+              { label: "Why Phoebe AI", href: "#why-us" },
               { label: "Who It's For", href: "#who-for" },
               { label: "Results", href: "#transformation" }
             ].map((item) => (
@@ -94,7 +94,7 @@ const Navigation = () => {
               className="bg-primary text-white hover:bg-primary-dark shadow-button rounded-[22px]"
             >
             <Phone className="mr-2 h-4 w-4" />
-            Book Free SaaS Growth Audit
+            Book Free Pipeline Audit
             </Button>
           </div>
 
@@ -113,11 +113,11 @@ const Navigation = () => {
                style={{ backgroundColor: 'hsl(var(--ink) / 0.95)' }}>
             <div className="py-4 space-y-2">
                {[
-                { label: "Solutions", href: "#solutions" },
-                { label: "Why Us", href: "#why-us" },
+                { label: "AI Solutions", href: "#solutions" },
+                { label: "Why Phoebe AI", href: "#why-us" },
                 { label: "Who It's For", href: "#who-for" },
                 { label: "Results", href: "#transformation" }
-              ].map((item) => (
+               ].map((item) => (
                 <button
                   key={item.href}
                   onClick={() => handleNavClick(item.href)}
@@ -138,7 +138,7 @@ const Navigation = () => {
                   className="w-full bg-primary text-white hover:bg-primary-dark shadow-button rounded-[22px]"
                 >
               <Phone className="mr-2 h-4 w-4" />
-              Book Free SaaS Growth Audit
+              Book Free Pipeline Audit
                 </Button>
               </div>
             </div>

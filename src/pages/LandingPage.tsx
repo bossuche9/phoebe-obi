@@ -24,16 +24,19 @@ import {
   Search,
   Workflow,
   PhoneCall,
-  PieChart
+  PieChart,
+  UserCheck,
+  Eye,
+  Repeat
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import SectionDivider from "@/components/SectionDivider";
 import Footer from "@/components/Footer";
-import heroImage from "@/assets/hero-ai-sales-dashboard.jpg";
-import aiProspecting from "@/assets/ai-prospecting-intelligence.jpg";
-import aiSDR from "@/assets/ai-sdr-automation.jpg";
-import aiCallIntelligence from "@/assets/ai-call-intelligence.jpg";
-import pipelineForecasting from "@/assets/pipeline-forecasting.jpg";
+import heroImage from "@/assets/hero-recruiting-ai.jpg";
+import aiDashboard from "@/assets/ai-recruiting-dashboard.jpg";
+import aiScreening from "@/assets/ai-screening-automation.jpg";
+import recruitingAnalytics from "@/assets/recruitment-analytics.jpg";
+import recruitingSuccess from "@/assets/recruiting-success.jpg";
 
 const LandingPage = () => {
   return (
@@ -62,7 +65,7 @@ const LandingPage = () => {
           />
           
           {/* Dark Overlay */}
-          <div className="absolute inset-0 z-10" style={{ backgroundColor: '#0E1A24', opacity: 0.55 }} />
+          <div className="absolute inset-0 z-10" style={{ backgroundColor: '#1E293B', opacity: 0.55 }} />
           
           <div className="relative z-20 max-w-[700px] mx-auto px-6 text-center text-white" 
                style={{ paddingTop: '120px', paddingBottom: '120px' }}>
@@ -74,7 +77,7 @@ const LandingPage = () => {
                   letterSpacing: '0.2px',
                   fontSize: 'clamp(36px,5vw,60px)'
                 }}>
-              Book 15–25 Qualified SaaS Demos Per Month With an AI-Powered Revenue Desk
+              Cut Placement Time in Half With AI-Powered Recruiting Workflows
             </h1>
             
             <p className="text-white/95 mb-8 leading-relaxed"
@@ -84,7 +87,7 @@ const LandingPage = () => {
                  lineHeight: 1.4,
                  fontSize: '20px'
                }}>
-              We help B2B SaaS companies generate predictable demo flow, lower CAC, and scale ARR by unifying AI-driven prospecting, sales intelligence, and pipeline automation.
+              We help staffing and recruiting firms double candidate pipelines, reduce time-to-fill, and win more client contracts with AI automation.
             </p>
             
             <p className="text-white/90 mb-16 leading-relaxed"
@@ -94,7 +97,7 @@ const LandingPage = () => {
                  lineHeight: 1.6,
                  fontSize: '18px'
                }}>
-              B2B SaaS lives or dies by demo flow and conversion rates — yet most teams burn out SDRs, overspend on ads, and still face inconsistent pipelines. At EvolveWithAI, we install a fully integrated AI Revenue Desk that combines enriched ICP targeting, SDR automation, sales call intelligence, and pipeline forecasting. The result? 15–25 qualified demos per month, 20–30 hours saved per rep, and a predictable engine for ARR growth.
+              Staffing firms live and die by speed — but recruiters are drowning in manual outreach, repetitive screening, and candidate ghosting. Pipelines stall, clients leave, and placements take too long. At Phoebe AI Solutions, we deliver an AI SDR & Talent Pipeline Engine that automates candidate outreach, qualification, and client follow-up. The result? 2–3x more outreach volume, 50% faster placements, and recruiters free to focus on interviews and closing.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
@@ -104,7 +107,7 @@ const LandingPage = () => {
                 onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 <Phone className="mr-2 h-4 w-4" />
-                Book a Free SaaS Growth Audit
+                Book a Free Pipeline Audit
               </Button>
               <Button 
                 variant="outline" 
@@ -148,17 +151,17 @@ const LandingPage = () => {
                 fontSize: 'clamp(26px,3vw,36px)',
                 color: '#0B0C0E'
               }}>
-            SaaS Growth Challenges We Solve
+            Recruiting Challenges We Solve
           </h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { icon: Calendar, title: "Inconsistent demo bookings and unpredictable pipeline", color: "text-red-600" },
-              { icon: Users, title: "SDRs wasting hours on manual prospecting and follow-ups", color: "text-orange-600" },
-              { icon: DollarSign, title: "High CAC eating into margins", color: "text-blue-600" },
-              { icon: TrendingUp, title: "Low demo-to-close conversion rates", color: "text-purple-600" },
-              { icon: BarChart3, title: "Unreliable sales forecasting", color: "text-green-600" },
-              { icon: Shield, title: "Lack of visibility into rep performance", color: "text-yellow-600" }
+              { icon: Search, title: "Struggling to consistently source qualified candidates", color: "text-red-600" },
+              { icon: Users, title: "Recruiters wasting hours on repetitive outreach and resume screening", color: "text-orange-600" },
+              { icon: MessageSquare, title: "Candidate ghosting and poor engagement during hiring cycles", color: "text-blue-600" },
+              { icon: Clock, title: "Losing clients due to slow turnaround times", color: "text-purple-600" },
+              { icon: Target, title: "Over-reliance on referrals and job boards with weak outbound systems", color: "text-green-600" },
+              { icon: DollarSign, title: "High cost per placement from manual workflows", color: "text-yellow-600" }
             ].map((pain, index) => (
               <Card key={index} className="shadow-elevated bg-white border border-divider rounded-lg">
                 <CardContent className="p-8 text-center space-y-4">
@@ -186,7 +189,7 @@ const LandingPage = () => {
         id="solutions" 
         className="px-6 md:px-8 relative"
         style={{ 
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)), url(${aiProspecting})`,
+          backgroundImage: `linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.95)), url(${aiDashboard})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           paddingTop: '80px',
@@ -203,30 +206,30 @@ const LandingPage = () => {
                 fontSize: 'clamp(26px,3vw,36px)',
                 color: '#0B0C0E'
               }}>
-            AI-Powered Revenue Desk Solutions
+            AI-Powered Recruiting Solutions
           </h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { 
-                icon: Search, 
-                title: "Intelligent Prospect Targeting & Enrichment", 
-                desc: "AI-enhanced ICP targeting with buying signals, firmographics, funding, and technographics." 
-              },
-              { 
                 icon: Bot, 
-                title: "AI-Powered SDR Automation", 
-                desc: "Multi-channel outreach (email, LinkedIn, SMS, calls) with hyper-personalized messaging and automated follow-ups." 
+                title: "AI SDR Outreach", 
+                desc: "Automated, personalized multi-channel outreach to candidates and clients → booked calls and appointments." 
               },
               { 
-                icon: PhoneCall, 
-                title: "AI Sales Call Intelligence", 
-                desc: "AI analyzes every call for objections, talk ratios, and next steps — generating follow-up messaging and coaching insights." 
+                icon: UserCheck, 
+                title: "Smart Candidate Screening", 
+                desc: "AI parses resumes, scores against job criteria, and delivers shortlists of the top 10%." 
               },
               { 
-                icon: PieChart, 
-                title: "Pipeline Automation & Forecasting", 
-                desc: "Automated demo reminders, nurture flows, and AI-powered dashboards for accurate revenue forecasting." 
+                icon: Repeat, 
+                title: "Engagement & Retention Engine", 
+                desc: "Automated reminders and follow-up sequences reduce ghosting and drop-offs." 
+              },
+              { 
+                icon: BarChart3, 
+                title: "Predictive Insights Dashboard", 
+                desc: "Live analytics predict time-to-fill, placement likelihood, and at-risk hires." 
               }
             ].map((solution, index) => (
               <Card key={index} className="shadow-elevated bg-white border border-divider rounded-lg">
@@ -263,7 +266,7 @@ const LandingPage = () => {
         id="transformation"
         className="px-6 md:px-8 text-white relative flex flex-col"
         style={{ 
-          backgroundImage: `linear-gradient(rgba(15,15,35,0.9), rgba(15,15,35,0.9)), url(${aiCallIntelligence})`,
+          backgroundImage: `linear-gradient(rgba(30,41,59,0.9), rgba(30,41,59,0.9)), url(${aiScreening})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           paddingTop: '88px',
@@ -299,7 +302,7 @@ const LandingPage = () => {
               </div>
               <h3 className="text-2xl font-bold text-white mb-6">Before</h3>
               <div className="space-y-4 text-white/90">
-                <p>Unpredictable demos, high CAC, reps stuck in admin, and leadership blind spots in forecasting.</p>
+                <p>Recruiters bogged down with manual tasks, slow placements, high costs, and missed contracts.</p>
               </div>
             </div>
             
@@ -310,7 +313,7 @@ const LandingPage = () => {
               </div>
               <h3 className="text-2xl font-bold text-white mb-6">After</h3>
               <div className="space-y-4 text-white/90">
-                <p>15–25 qualified demos/month, reduced CAC, 20–30 hours saved per rep, faster close rates, and predictable ARR growth.</p>
+                <p>2–3x outreach, placements in 20–25 days instead of 45, lower cost per hire, and more client wins.</p>
               </div>
             </div>
           </div>
@@ -322,7 +325,7 @@ const LandingPage = () => {
         id="why-us" 
         className="px-6 md:px-8 text-white relative" 
         style={{ 
-          backgroundImage: `linear-gradient(rgba(15,15,35,0.9), rgba(15,15,35,0.9)), url(${pipelineForecasting})`,
+          backgroundImage: `linear-gradient(rgba(30,41,59,0.9), rgba(30,41,59,0.9)), url(${recruitingAnalytics})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           paddingTop: '88px',
@@ -338,15 +341,15 @@ const LandingPage = () => {
                 letterSpacing: '0.1px',
                 fontSize: 'clamp(26px,3vw,36px)'
               }}>
-            Why Choose Evolve with AI
+            Why Choose Phoebe AI Solutions
           </h2>
           
           <div className="grid md:grid-cols-2 gap-8">
             {[
-              "20+ years as an entrepreneur across data, sales, and marketing.",
-              "7+ years running a digital/data agency + 10+ years in B2B sales.",
-              "Deep expertise in data enrichment, identity resolution, and AI SDR automation.",
-              "10 Demos in 60 Days Guarantee: If we don't deliver, we work free until the target is hit."
+              "10–15 years in management training, recruitment, and consulting.",
+              "Strong background in building client trust and repeat business.",
+              "Proven AI workflows that augment recruiters instead of replacing them.",
+              "Placement Pipeline Guarantee: At least 20 qualified candidates + 5 client appointments in 60 days, or your next month is free."
             ].map((point, index) => (
               <div key={index} className="flex items-start gap-4">
                 <CheckCircle className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
@@ -394,7 +397,7 @@ const LandingPage = () => {
                 fontSize: 'clamp(26px,3vw,36px)',
                 color: '#0B0C0E'
               }}>
-            Is Evolve with AI Right for You?
+            Is Phoebe AI Solutions Right for You?
           </h2>
           
           <div className="grid md:grid-cols-2 gap-12">
@@ -407,9 +410,9 @@ const LandingPage = () => {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "You're a B2B SaaS company ($5M–$50M ARR, 50–500 employees).",
-                    "You want predictable demo flow without ballooning SDR headcount.",
-                    "You're ready to reduce CAC and scale ARR with AI."
+                    "You're a staffing/recruiting firm (10–100 employees) in healthcare, IT, or industrial staffing.",
+                    "You want more placements without adding recruiter headcount.",
+                    "You're ready to adopt automation for sourcing, screening, and follow-up."
                   ].map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-1" />
@@ -429,9 +432,9 @@ const LandingPage = () => {
                 </div>
                 <div className="space-y-4">
                   {[
-                    "You don't rely on demos to drive growth.",
-                    "You're unwilling to adopt AI-driven automation.",
-                    "You're only looking for one-off campaigns instead of a revenue system."
+                    "You don't rely on consistent candidate pipelines.",
+                    "You're unwilling to modernize workflows.",
+                    "You only want job boards or manual outreach."
                   ].map((item, index) => (
                     <div key={index} className="flex items-start gap-3">
                       <X className="h-5 w-5 text-red-600 flex-shrink-0 mt-1" />
@@ -450,7 +453,7 @@ const LandingPage = () => {
         id="cta"
         className="px-6 md:px-8 text-white relative flex flex-col"
         style={{ 
-          backgroundImage: `linear-gradient(rgba(15,15,35,0.9), rgba(15,15,35,0.9)), url(${aiSDR})`,
+          backgroundImage: `linear-gradient(rgba(30,41,59,0.9), rgba(30,41,59,0.9)), url(${recruitingSuccess})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           paddingTop: '88px',
@@ -466,7 +469,7 @@ const LandingPage = () => {
                 letterSpacing: '0.1px',
                 fontSize: 'clamp(26px,3vw,36px)'
               }}>
-            Stop relying on SDR burnout and unpredictable ads. Start scaling demos and ARR with an AI-powered Revenue Desk built for SaaS.
+            Stop losing placements to slow processes and manual screening. Start filling roles faster with AI systems built for staffing and recruiting firms.
           </h2>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
@@ -475,7 +478,7 @@ const LandingPage = () => {
               className="bg-white text-ink hover:bg-white/95 shadow-button rounded-[22px] px-12 py-4 text-lg font-bold"
             >
               <Phone className="mr-2 h-5 w-5" />
-              Book Your Free SaaS Growth Audit Today
+              Book Your Free Pipeline Audit Today
             </Button>
           </div>
         </div>

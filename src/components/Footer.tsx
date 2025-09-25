@@ -24,10 +24,10 @@ const Footer = () => {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="text-white font-bold text-2xl tracking-wide mb-4">
-              Evolve with AI
+              Phoebe AI Solutions
             </div>
             <p className="text-white/80 leading-relaxed">
-              AI-powered revenue desk solutions that help B2B SaaS companies generate predictable demo flow and scale ARR.
+              AI-powered recruiting workflows that help staffing firms double candidate pipelines, reduce time-to-fill, and win more client contracts.
             </p>
           </div>
           
@@ -39,7 +39,7 @@ const Footer = () => {
                 onClick={() => handleNavClick('#solutions')}
                 className="block text-white/80 hover:text-white transition-colors"
               >
-                AI Revenue Desk
+                AI SDR Engine
               </button>
               <button
                 onClick={() => handleNavClick('#transformation')}
@@ -58,7 +58,7 @@ const Footer = () => {
                 onClick={() => handleNavClick('#why-us')}
                 className="block text-white/80 hover:text-white transition-colors"
               >
-                Why Evolve with AI
+                Why Phoebe AI
               </button>
               <button
                 onClick={() => handleNavClick('#who-for')}
@@ -78,7 +78,7 @@ const Footer = () => {
               className="bg-white text-ink hover:bg-white/95 rounded-[22px] w-full"
             >
               <Phone className="mr-2 h-4 w-4" />
-              Book Free SaaS Growth Audit
+              Book Free Pipeline Audit
             </Button>
           </div>
         </div>
@@ -86,7 +86,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-white/20 pt-8 text-center">
           <p className="text-white/60">
-            © 2024 Evolve with AI. All rights reserved.
+            © 2024 Phoebe AI Solutions. All rights reserved.
           </p>
         </div>
       </div>
