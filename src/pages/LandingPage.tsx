@@ -23,27 +23,27 @@ const LandingPage = () => {
           style={{ backgroundImage: `url(${heroBoardroom})` }}
         />
         
-        {/* Gradient Overlay - darker on right for text readability */}
+        {/* Gradient Overlay - transparent left, dark right */}
         <div 
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(to left, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.1) 100%)'
+            background: 'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.65) 70%, rgba(0,0,0,0.75) 100%)'
           }}
         />
         
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
-          {/* Content positioned on the right */}
-          <div className="ml-auto max-w-xl lg:max-w-2xl text-left">
+          {/* Content positioned on the right 50% */}
+          <div className="ml-auto w-full md:w-1/2 text-left">
             {/* Eyebrow */}
             <p className="font-sans text-sm tracking-[0.2em] text-white/60 uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
               Executive Strategy & Transformation
             </p>
             
-            {/* Headline - Grand sizing */}
+            {/* Headline - 20% larger, authoritative */}
             <h1 className="font-serif text-white mb-8 animate-fade-in opacity-0 leading-[1.05]" style={{ 
               animationDelay: '0.2s', 
               animationFillMode: 'forwards',
-              fontSize: 'clamp(52px, 7vw, 96px)'
+              fontSize: 'clamp(43px, 6vw, 77px)'
             }}>
               Strategic<br />
               Transformation.<br />
@@ -91,7 +91,7 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Narrative Bridge Section - Warmer background */}
+      {/* Narrative Bridge Section - Soft Beige background */}
       <section className="section-padding-lg" style={{ backgroundColor: '#EBE9E4' }}>
         <div className="max-w-4xl mx-auto text-center px-6">
           <div className="w-12 h-px bg-bronze mx-auto mb-12"></div>
@@ -118,43 +118,43 @@ const LandingPage = () => {
             </h2>
           </div>
 
-          {/* Three Column Grid with Dividers */}
+          {/* Three Column Grid with Vertical Dividers - Left Aligned Content */}
           <div className="grid md:grid-cols-3">
             {/* Column 1 */}
-            <div className="p-8 lg:p-12 md:border-r border-bronze">
+            <div className="p-8 lg:p-12 md:border-r border-bronze text-left">
               <div className="w-12 h-12 rounded-full border border-bronze flex items-center justify-center mb-8">
                 <Eye className="w-5 h-5 text-bronze" />
               </div>
-              <h3 className="font-serif text-h3 text-charcoal mb-4">
+              <h3 className="font-serif text-h3 text-charcoal mb-4 text-left">
                 The Strategic Audit
               </h3>
-              <p className="font-sans text-charcoal/60 leading-relaxed">
+              <p className="font-sans text-charcoal/60 leading-relaxed text-left">
                 Analyzing operational maturity, identifying risk vectors, and mapping the true state of organizational readiness.
               </p>
             </div>
 
             {/* Column 2 */}
-            <div className="p-8 lg:p-12 md:border-r border-bronze border-t md:border-t-0">
+            <div className="p-8 lg:p-12 md:border-r border-bronze border-t md:border-t-0 text-left">
               <div className="w-12 h-12 rounded-full border border-bronze flex items-center justify-center mb-8">
                 <LayoutGrid className="w-5 h-5 text-bronze" />
               </div>
-              <h3 className="font-serif text-h3 text-charcoal mb-4">
+              <h3 className="font-serif text-h3 text-charcoal mb-4 text-left">
                 Intelligent Architecture
               </h3>
-              <p className="font-sans text-charcoal/60 leading-relaxed">
+              <p className="font-sans text-charcoal/60 leading-relaxed text-left">
                 Mapping AI workflows and technology investments directly to business goals and measurable outcomes.
               </p>
             </div>
 
             {/* Column 3 */}
-            <div className="p-8 lg:p-12 border-t md:border-t-0">
+            <div className="p-8 lg:p-12 border-t md:border-t-0 text-left">
               <div className="w-12 h-12 rounded-full border border-bronze flex items-center justify-center mb-8">
                 <CircleDot className="w-5 h-5 text-bronze" />
               </div>
-              <h3 className="font-serif text-h3 text-charcoal mb-4">
+              <h3 className="font-serif text-h3 text-charcoal mb-4 text-left">
                 Change Management
               </h3>
-              <p className="font-sans text-charcoal/60 leading-relaxed">
+              <p className="font-sans text-charcoal/60 leading-relaxed text-left">
                 Ensuring stakeholders embrace the new efficiency through structured adoption and cultural alignment.
               </p>
             </div>
@@ -175,7 +175,7 @@ const LandingPage = () => {
             </h2>
           </div>
 
-          {/* Bento Grid */}
+          {/* Bento Grid - Clean cards without grey text background */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Card 1 - Large */}
             <div className="lg:col-span-2 group cursor-pointer">
