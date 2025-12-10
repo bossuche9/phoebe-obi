@@ -11,102 +11,222 @@ const Navigation = () => {
     }
   };
 
-  // Force inline styles
-  const navStyle: React.CSSProperties = {
+  // Floating Glass Dock Container Styles
+  const navContainerStyle: React.CSSProperties = {
     position: 'fixed',
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 50,
-    backgroundColor: '#1A1A1A',
-    height: '80px',
-    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+    top: '24px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    width: '90%',
+    maxWidth: '1100px',
+    zIndex: 9999,
+    background: 'rgba(15, 15, 15, 0.85)',
+    backdropFilter: 'blur(24px)',
+    WebkitBackdropFilter: 'blur(24px)',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    borderRadius: '100px',
+    boxShadow: '0px 8px 32px rgba(0, 0, 0, 0.4)',
+    padding: '12px 32px',
   };
 
-  const linkStyle: React.CSSProperties = {
-    color: '#FFFFFF',
-    fontSize: '14px',
-    letterSpacing: '0.025em',
+  // Content Layout
+  const navContentStyle: React.CSSProperties = {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '100%',
   };
 
+  // Logo Style
   const logoStyle: React.CSSProperties = {
-    color: '#FFFFFF',
-    fontSize: '20px',
-    fontWeight: 600,
     fontFamily: "'Playfair Display', Georgia, serif",
+    fontSize: '1.1rem',
+    fontWeight: 600,
+    color: '#FFFFFF',
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    padding: 0,
   };
 
-  const ctaButtonStyle: React.CSSProperties = {
-    backgroundColor: '#FFFFFF',
+  // Center Links Container
+  const linksContainerStyle: React.CSSProperties = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '32px',
+  };
+
+  // Link Style
+  const linkStyle: React.CSSProperties = {
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '0.9rem',
+    color: '#FFFFFF',
+    opacity: 0.7,
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    padding: 0,
+    transition: 'opacity 0.2s ease',
+  };
+
+  // CTA Button Style
+  const ctaStyle: React.CSSProperties = {
+    fontFamily: "'Inter', sans-serif",
+    fontSize: '0.85rem',
+    fontWeight: 600,
     color: '#000000',
-    padding: '10px 28px',
-    borderRadius: '999px',
-    fontSize: '14px',
-    fontWeight: 500,
+    backgroundColor: '#FFFFFF',
+    border: 'none',
+    borderRadius: '100px',
+    padding: '10px 24px',
+    cursor: 'pointer',
+    transition: 'transform 0.2s ease',
+  };
+
+  // Mobile Menu Container
+  const mobileMenuStyle: React.CSSProperties = {
+    position: 'fixed',
+    top: '90px',
+    left: '50%',
+    transform: 'translateX(-50%)',
+    width: '90%',
+    maxWidth: '1100px',
+    zIndex: 9998,
+    background: 'rgba(15, 15, 15, 0.95)',
+    backdropFilter: 'blur(24px)',
+    WebkitBackdropFilter: 'blur(24px)',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    borderRadius: '24px',
+    boxShadow: '0px 8px 32px rgba(0, 0, 0, 0.4)',
+    padding: '24px 32px',
   };
 
   return (
-    <nav style={navStyle}>
-      <div style={{ height: '100%', maxWidth: '1280px', margin: '0 auto', padding: '0 32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%' }}>
-          {/* Logo */}
-          <button onClick={() => scrollToSection('hero')} style={logoStyle}>
+    <>
+      {/* Floating Glass Dock Navigation */}
+      <nav style={navContainerStyle}>
+        <div style={navContentStyle}>
+          {/* Logo - Left */}
+          <button 
+            onClick={() => scrollToSection('hero')} 
+            style={logoStyle}
+          >
             Susan H. Read
           </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex" style={{ display: 'flex', alignItems: 'center', gap: '40px' }}>
-            <button onClick={() => scrollToSection('methodology')} style={linkStyle}>
+          {/* Desktop Links - Center */}
+          <div className="hidden md:flex" style={linksContainerStyle}>
+            <button 
+              onClick={() => scrollToSection('methodology')} 
+              style={linkStyle}
+              onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+              onMouseLeave={(e) => e.currentTarget.style.opacity = '0.7'}
+            >
               Methodology
             </button>
-            <button onClick={() => scrollToSection('portfolio')} style={linkStyle}>
+            <button 
+              onClick={() => scrollToSection('portfolio')} 
+              style={linkStyle}
+              onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+              onMouseLeave={(e) => e.currentTarget.style.opacity = '0.7'}
+            >
               Portfolio
             </button>
-            <button onClick={() => scrollToSection('about')} style={linkStyle}>
+            <button 
+              onClick={() => scrollToSection('about')} 
+              style={linkStyle}
+              onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+              onMouseLeave={(e) => e.currentTarget.style.opacity = '0.7'}
+            >
               About
             </button>
-            <button onClick={() => scrollToSection('contact')} style={ctaButtonStyle}>
-              Consult
-            </button>
           </div>
+
+          {/* CTA Button - Right (Desktop) */}
+          <button 
+            onClick={() => scrollToSection('contact')} 
+            style={ctaStyle}
+            className="hidden md:block"
+            onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+            onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+          >
+            Consult
+          </button>
 
           {/* Mobile Menu Button */}
           <button 
             className="md:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            style={{ padding: '8px' }}
+            style={{ 
+              background: 'none', 
+              border: 'none', 
+              cursor: 'pointer',
+              padding: '8px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '5px'
+            }}
           >
-            <div style={{ width: '24px', height: '2px', backgroundColor: '#FFFFFF', marginBottom: '6px' }}></div>
-            <div style={{ width: '24px', height: '2px', backgroundColor: '#FFFFFF', marginBottom: '6px' }}></div>
-            <div style={{ width: '16px', height: '2px', backgroundColor: '#FFFFFF' }}></div>
+            <div style={{ 
+              width: '22px', 
+              height: '2px', 
+              backgroundColor: '#FFFFFF',
+              borderRadius: '2px',
+              transition: 'all 0.3s ease',
+              transform: isMobileMenuOpen ? 'rotate(45deg) translateY(7px)' : 'none'
+            }}></div>
+            <div style={{ 
+              width: '22px', 
+              height: '2px', 
+              backgroundColor: '#FFFFFF',
+              borderRadius: '2px',
+              transition: 'all 0.3s ease',
+              opacity: isMobileMenuOpen ? 0 : 1
+            }}></div>
+            <div style={{ 
+              width: isMobileMenuOpen ? '22px' : '16px', 
+              height: '2px', 
+              backgroundColor: '#FFFFFF',
+              borderRadius: '2px',
+              transition: 'all 0.3s ease',
+              transform: isMobileMenuOpen ? 'rotate(-45deg) translateY(-7px)' : 'none'
+            }}></div>
           </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div style={{ 
-          backgroundColor: '#1A1A1A', 
-          padding: '24px 32px',
-          borderTop: '1px solid rgba(255,255,255,0.1)'
-        }}>
+        <div style={mobileMenuStyle} className="md:hidden">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <button onClick={() => scrollToSection('methodology')} style={{ ...linkStyle, textAlign: 'left', padding: '8px 0' }}>
+            <button 
+              onClick={() => scrollToSection('methodology')} 
+              style={{ ...linkStyle, textAlign: 'left', padding: '8px 0', opacity: 0.8 }}
+            >
               Methodology
             </button>
-            <button onClick={() => scrollToSection('portfolio')} style={{ ...linkStyle, textAlign: 'left', padding: '8px 0' }}>
+            <button 
+              onClick={() => scrollToSection('portfolio')} 
+              style={{ ...linkStyle, textAlign: 'left', padding: '8px 0', opacity: 0.8 }}
+            >
               Portfolio
             </button>
-            <button onClick={() => scrollToSection('about')} style={{ ...linkStyle, textAlign: 'left', padding: '8px 0' }}>
+            <button 
+              onClick={() => scrollToSection('about')} 
+              style={{ ...linkStyle, textAlign: 'left', padding: '8px 0', opacity: 0.8 }}
+            >
               About
             </button>
-            <button onClick={() => scrollToSection('contact')} style={{ ...ctaButtonStyle, marginTop: '8px' }}>
+            <button 
+              onClick={() => scrollToSection('contact')} 
+              style={{ ...ctaStyle, marginTop: '8px', width: '100%', textAlign: 'center' }}
+            >
               Consult
             </button>
           </div>
         </div>
       )}
-    </nav>
+    </>
   );
 };
 
