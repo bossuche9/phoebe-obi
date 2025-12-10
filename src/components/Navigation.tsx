@@ -141,7 +141,7 @@ const Navigation = () => {
         <div style={navContentStyle}>
           {/* Logo - Left */}
           <button onClick={() => scrollToSection('hero')} style={logoStyle}>
-            Susan H. Read
+            Innovative AI Solutions
           </button>
 
           {/* Desktop Links - Center (Hidden on Mobile) */}
