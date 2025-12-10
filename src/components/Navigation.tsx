@@ -1,7 +1,19 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileMenuOpen]);
 
   const scrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
@@ -11,7 +23,7 @@ const Navigation = () => {
     }
   };
 
-  // Floating Glass Dock Container Styles
+  // Floating Glass Dock - Polished
   const navContainerStyle: React.CSSProperties = {
     position: 'fixed',
     top: '24px',
@@ -20,24 +32,23 @@ const Navigation = () => {
     width: '90%',
     maxWidth: '1100px',
     zIndex: 9999,
-    background: 'rgba(15, 15, 15, 0.85)',
-    backdropFilter: 'blur(24px)',
-    WebkitBackdropFilter: 'blur(24px)',
-    border: '1px solid rgba(255, 255, 255, 0.12)',
+    background: 'rgba(15, 15, 15, 0.70)',
+    backdropFilter: 'blur(20px)',
+    WebkitBackdropFilter: 'blur(20px)',
+    border: '1px solid rgba(255, 255, 255, 0.08)',
     borderRadius: '100px',
     boxShadow: '0px 8px 32px rgba(0, 0, 0, 0.4)',
-    padding: '12px 32px',
+    padding: '14px 32px',
   };
 
-  // Content Layout
   const navContentStyle: React.CSSProperties = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',
+    height: '100%',
   };
 
-  // Logo Style
   const logoStyle: React.CSSProperties = {
     fontFamily: "'Playfair Display', Georgia, serif",
     fontSize: '1.1rem',
@@ -47,16 +58,15 @@ const Navigation = () => {
     border: 'none',
     cursor: 'pointer',
     padding: 0,
+    lineHeight: 1,
   };
 
-  // Center Links Container
   const linksContainerStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
     gap: '32px',
   };
 
-  // Link Style
   const linkStyle: React.CSSProperties = {
     fontFamily: "'Inter', sans-serif",
     fontSize: '0.9rem',
@@ -67,9 +77,9 @@ const Navigation = () => {
     cursor: 'pointer',
     padding: 0,
     transition: 'opacity 0.2s ease',
+    lineHeight: 1,
   };
 
-  // CTA Button Style
   const ctaStyle: React.CSSProperties = {
     fontFamily: "'Inter', sans-serif",
     fontSize: '0.85rem',
@@ -81,24 +91,47 @@ const Navigation = () => {
     padding: '10px 24px',
     cursor: 'pointer',
     transition: 'transform 0.2s ease',
+    lineHeight: 1,
   };
 
-  // Mobile Menu Container
-  const mobileMenuStyle: React.CSSProperties = {
+  // Full-screen Mobile Menu Overlay
+  const mobileOverlayStyle: React.CSSProperties = {
     position: 'fixed',
-    top: '90px',
-    left: '50%',
-    transform: 'translateX(-50%)',
-    width: '90%',
-    maxWidth: '1100px',
+    inset: 0,
     zIndex: 9998,
-    background: 'rgba(15, 15, 15, 0.95)',
-    backdropFilter: 'blur(24px)',
-    WebkitBackdropFilter: 'blur(24px)',
-    border: '1px solid rgba(255, 255, 255, 0.12)',
-    borderRadius: '24px',
-    boxShadow: '0px 8px 32px rgba(0, 0, 0, 0.4)',
-    padding: '24px 32px',
+    background: 'rgba(10, 10, 10, 0.98)',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '40px',
+    opacity: isMobileMenuOpen ? 1 : 0,
+    transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(-20px)',
+    transition: 'opacity 0.3s ease, transform 0.3s ease',
+    pointerEvents: isMobileMenuOpen ? 'auto' : 'none',
+  };
+
+  const mobileLinkStyle: React.CSSProperties = {
+    fontFamily: "'Playfair Display', Georgia, serif",
+    fontSize: '32px',
+    fontWeight: 500,
+    color: '#FFFFFF',
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    textAlign: 'center',
+    opacity: 0.9,
+    transition: 'opacity 0.2s ease',
+  };
+
+  const closeButtonStyle: React.CSSProperties = {
+    position: 'absolute',
+    top: '32px',
+    right: '32px',
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    padding: '8px',
   };
 
   return (
@@ -107,15 +140,12 @@ const Navigation = () => {
       <nav style={navContainerStyle}>
         <div style={navContentStyle}>
           {/* Logo - Left */}
-          <button 
-            onClick={() => scrollToSection('hero')} 
-            style={logoStyle}
-          >
+          <button onClick={() => scrollToSection('hero')} style={logoStyle}>
             Susan H. Read
           </button>
 
-          {/* Desktop Links - Center */}
-          <div className="hidden md:flex" style={linksContainerStyle}>
+          {/* Desktop Links - Center (Hidden on Mobile) */}
+          <div style={{ ...linksContainerStyle, display: 'none' }} className="md:!flex">
             <button 
               onClick={() => scrollToSection('methodology')} 
               style={linkStyle}
@@ -142,20 +172,19 @@ const Navigation = () => {
             </button>
           </div>
 
-          {/* CTA Button - Right (Desktop) */}
+          {/* CTA Button - Right (Desktop Only) */}
           <button 
             onClick={() => scrollToSection('contact')} 
-            style={ctaStyle}
-            className="hidden md:block"
+            style={{ ...ctaStyle, display: 'none' }}
+            className="md:!block"
             onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
             onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
           >
             Consult
           </button>
 
-          {/* Mobile Menu Button */}
+          {/* Hamburger Menu Button (Mobile Only) */}
           <button 
-            className="md:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             style={{ 
               background: 'none', 
@@ -164,8 +193,12 @@ const Navigation = () => {
               padding: '8px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '5px'
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: '5px',
             }}
+            className="md:!hidden"
+            aria-label="Toggle menu"
           >
             <div style={{ 
               width: '22px', 
@@ -173,7 +206,7 @@ const Navigation = () => {
               backgroundColor: '#FFFFFF',
               borderRadius: '2px',
               transition: 'all 0.3s ease',
-              transform: isMobileMenuOpen ? 'rotate(45deg) translateY(7px)' : 'none'
+              transform: isMobileMenuOpen ? 'rotate(45deg) translateY(5px)' : 'none'
             }}></div>
             <div style={{ 
               width: '22px', 
@@ -189,43 +222,68 @@ const Navigation = () => {
               backgroundColor: '#FFFFFF',
               borderRadius: '2px',
               transition: 'all 0.3s ease',
-              transform: isMobileMenuOpen ? 'rotate(-45deg) translateY(-7px)' : 'none'
+              transform: isMobileMenuOpen ? 'rotate(-45deg) translateY(-5px)' : 'none'
             }}></div>
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu Dropdown */}
-      {isMobileMenuOpen && (
-        <div style={mobileMenuStyle} className="md:hidden">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <button 
-              onClick={() => scrollToSection('methodology')} 
-              style={{ ...linkStyle, textAlign: 'left', padding: '8px 0', opacity: 0.8 }}
-            >
-              Methodology
-            </button>
-            <button 
-              onClick={() => scrollToSection('portfolio')} 
-              style={{ ...linkStyle, textAlign: 'left', padding: '8px 0', opacity: 0.8 }}
-            >
-              Portfolio
-            </button>
-            <button 
-              onClick={() => scrollToSection('about')} 
-              style={{ ...linkStyle, textAlign: 'left', padding: '8px 0', opacity: 0.8 }}
-            >
-              About
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              style={{ ...ctaStyle, marginTop: '8px', width: '100%', textAlign: 'center' }}
-            >
-              Consult
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Full-Screen Mobile Menu Overlay */}
+      <div style={mobileOverlayStyle} className="md:!hidden">
+        {/* Close Button */}
+        <button 
+          onClick={() => setIsMobileMenuOpen(false)} 
+          style={closeButtonStyle}
+          aria-label="Close menu"
+        >
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        {/* Mobile Links */}
+        <button 
+          onClick={() => scrollToSection('methodology')} 
+          style={mobileLinkStyle}
+          onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+          onMouseLeave={(e) => e.currentTarget.style.opacity = '0.9'}
+        >
+          Methodology
+        </button>
+        <button 
+          onClick={() => scrollToSection('portfolio')} 
+          style={mobileLinkStyle}
+          onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+          onMouseLeave={(e) => e.currentTarget.style.opacity = '0.9'}
+        >
+          Portfolio
+        </button>
+        <button 
+          onClick={() => scrollToSection('about')} 
+          style={mobileLinkStyle}
+          onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
+          onMouseLeave={(e) => e.currentTarget.style.opacity = '0.9'}
+        >
+          About
+        </button>
+        <button 
+          onClick={() => scrollToSection('contact')} 
+          style={{
+            ...mobileLinkStyle,
+            marginTop: '24px',
+            fontSize: '18px',
+            fontFamily: "'Inter', sans-serif",
+            fontWeight: 600,
+            backgroundColor: '#FFFFFF',
+            color: '#000000',
+            padding: '16px 48px',
+            borderRadius: '100px',
+          }}
+        >
+          Consult
+        </button>
+      </div>
     </>
   );
 };
