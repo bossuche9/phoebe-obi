@@ -1,92 +1,63 @@
-import React from 'react';
-import { Button } from '@/components/ui/button';
-import { Phone, ArrowRight } from 'lucide-react';
-
 const Footer = () => {
-  const handleNavClick = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleCTAClick = () => {
-    const element = document.querySelector('#cta');
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <footer className="bg-ink text-white py-16 px-6 md:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <div className="text-white font-bold text-2xl tracking-wide mb-4">
-              Phoebe AI Solutions
-            </div>
-            <p className="text-white/80 leading-relaxed">
-              AI-powered recruiting workflows that help staffing firms double candidate pipelines, reduce time-to-fill, and win more client contracts.
-            </p>
-          </div>
-          
-          {/* Navigation */}
-          <div className="md:col-span-1">
-            <h4 className="text-white font-semibold mb-4">Solutions</h4>
-            <div className="space-y-3">
-              <button
-                onClick={() => handleNavClick('#solutions')}
-                className="block text-white/80 hover:text-white transition-colors"
-              >
-                AI SDR Engine
-              </button>
-              <button
-                onClick={() => handleNavClick('#transformation')}
-                className="block text-white/80 hover:text-white transition-colors"
-              >
-                Results
-              </button>
-            </div>
-          </div>
-          
-          {/* Company */}
-          <div className="md:col-span-1">
-            <h4 className="text-white font-semibold mb-4">Company</h4>
-            <div className="space-y-3">
-              <button
-                onClick={() => handleNavClick('#why-us')}
-                className="block text-white/80 hover:text-white transition-colors"
-              >
-                Why Phoebe AI
-              </button>
-              <button
-                onClick={() => handleNavClick('#who-for')}
-                className="block text-white/80 hover:text-white transition-colors"
-              >
-                Who It's For
-              </button>
-            </div>
-          </div>
-          
-          {/* CTA */}
-          <div className="md:col-span-1">
-            <h4 className="text-white font-semibold mb-4">Get Started</h4>
-            <Button 
-              onClick={handleCTAClick}
-              size="default"
-              className="bg-white text-ink hover:bg-white/95 rounded-[22px] w-full"
-            >
-              <Phone className="mr-2 h-4 w-4" />
-              Book Free Pipeline Audit
-            </Button>
-          </div>
+    <footer id="contact" className="bg-charcoal text-cream">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28">
+        {/* CTA Section */}
+        <div className="text-center mb-16">
+          <p className="font-sans text-cream/60 text-sm tracking-widest uppercase mb-6">
+            Next Step
+          </p>
+          <h2 className="font-serif text-h2 text-cream mb-8 max-w-2xl mx-auto">
+            Ready to future-proof your portfolio?
+          </h2>
+          <button 
+            onClick={() => scrollToSection('hero')}
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-pill bg-cream text-charcoal font-sans text-sm tracking-wide hover:bg-cream/90 transition-colors"
+          >
+            Book a Confidential Strategy Review
+            <span className="text-lg">→</span>
+          </button>
         </div>
-        
-        {/* Bottom */}
-        <div className="border-t border-white/20 pt-8 text-center">
-          <p className="text-white/60">
-            © 2024 Phoebe AI Solutions. All rights reserved.
+
+        {/* Divider */}
+        <div className="w-full h-px bg-cream/10 mb-12"></div>
+
+        {/* Bottom Section */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="font-serif text-lg text-cream/80">
+            Susan H. Read
+          </div>
+          
+          <div className="flex items-center gap-8">
+            <button 
+              onClick={() => scrollToSection('methodology')}
+              className="text-sm text-cream/50 hover:text-cream transition-colors"
+            >
+              Methodology
+            </button>
+            <button 
+              onClick={() => scrollToSection('portfolio')}
+              className="text-sm text-cream/50 hover:text-cream transition-colors"
+            >
+              Portfolio
+            </button>
+            <button 
+              onClick={() => scrollToSection('about')}
+              className="text-sm text-cream/50 hover:text-cream transition-colors"
+            >
+              About
+            </button>
+          </div>
+          
+          <p className="text-sm text-cream/40">
+            © {new Date().getFullYear()} All rights reserved.
           </p>
         </div>
       </div>
