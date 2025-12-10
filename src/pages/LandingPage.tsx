@@ -1,6 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Eye, LayoutGrid, CircleDot } from "lucide-react";
+import heroBoardroom from "@/assets/hero-boardroom.png";
 
 const LandingPage = () => {
   const scrollToSection = (sectionId: string) => {
@@ -16,65 +17,82 @@ const LandingPage = () => {
       
       {/* Hero Section */}
       <section id="hero" className="relative min-h-screen flex items-center">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-alabaster via-beige/30 to-alabaster">
-          <div className="absolute inset-0 opacity-[0.03]" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a1a1a' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }}></div>
-        </div>
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroBoardroom})` }}
+        />
         
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
-          <div className="max-w-4xl">
+        {/* Gradient Overlay - darker on right for text readability */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(to left, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.1) 100%)'
+          }}
+        />
+        
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
+          {/* Content positioned on the right */}
+          <div className="ml-auto max-w-xl lg:max-w-2xl text-left">
             {/* Eyebrow */}
-            <p className="font-sans text-sm tracking-[0.2em] text-charcoal/50 uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
+            <p className="font-sans text-sm tracking-[0.2em] text-white/60 uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
               Executive Strategy & Transformation
             </p>
             
-            {/* Headline */}
-            <h1 className="font-serif text-display-xl text-charcoal mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.2s', animationFillMode: 'forwards' }}>
-              Strategic Transformation.<br />
-              <span className="text-charcoal/70">Intelligently Executed.</span>
+            {/* Headline - Grand sizing */}
+            <h1 className="font-serif text-white mb-8 animate-fade-in opacity-0 leading-[1.05]" style={{ 
+              animationDelay: '0.2s', 
+              animationFillMode: 'forwards',
+              fontSize: 'clamp(52px, 7vw, 96px)'
+            }}>
+              Strategic<br />
+              Transformation.<br />
+              <span className="text-white/80">Intelligently Executed.</span>
             </h1>
             
             {/* Subheadline */}
-            <p className="font-sans text-body-lg text-charcoal/60 max-w-2xl mb-12 leading-relaxed animate-fade-in opacity-0" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
+            <p className="font-sans text-lg text-white/70 max-w-lg mb-12 leading-relaxed animate-fade-in opacity-0" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
               Bridging the gap between executive vision and operational reality.<br />
-              <span className="font-medium text-charcoal">Susan H. Read, MBA.</span>
+              <span className="font-medium text-white">Susan H. Read, MBA.</span>
             </p>
             
             {/* CTA */}
             <div className="animate-fade-in opacity-0" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
               <button 
                 onClick={() => scrollToSection('contact')}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill bg-charcoal text-cream font-sans text-sm tracking-wide hover:bg-charcoal/90 transition-all shadow-button"
+                className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill bg-white text-charcoal font-sans text-sm tracking-wide hover:bg-white/90 transition-all shadow-button"
               >
                 Consult on Strategy
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </button>
             </div>
           </div>
-          
-          {/* Social Proof - Client Logos */}
-          <div className="mt-24 pt-12 border-t border-bronze/20 animate-fade-in opacity-0" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
-            <p className="font-sans text-xs tracking-[0.15em] text-charcoal/40 uppercase mb-8">
-              Trusted by Industry Leaders
-            </p>
-            <div className="flex flex-wrap items-center gap-8 lg:gap-14">
-              {['Teck', 'Central 1', 'Ledcor', 'ICBC', 'Artemis Gold'].map((logo) => (
-                <span 
-                  key={logo} 
-                  className="font-sans text-sm tracking-wide text-charcoal/30 hover:text-charcoal/50 transition-colors"
-                >
-                  {logo}
-                </span>
-              ))}
+        </div>
+        
+        {/* Social Proof - Client Logos at bottom */}
+        <div className="absolute bottom-0 left-0 right-0 z-10">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
+            <div className="pt-8 border-t border-white/10 animate-fade-in opacity-0" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
+              <p className="font-sans text-xs tracking-[0.15em] text-white/40 uppercase mb-6">
+                Trusted by Industry Leaders
+              </p>
+              <div className="flex flex-wrap items-center gap-8 lg:gap-14">
+                {['Teck', 'Central 1', 'Ledcor', 'ICBC', 'Artemis Gold'].map((logo) => (
+                  <span 
+                    key={logo} 
+                    className="font-sans text-sm tracking-wide text-white/30 hover:text-white/50 transition-colors"
+                  >
+                    {logo}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Narrative Bridge Section */}
-      <section className="bg-beige section-padding-lg">
+      {/* Narrative Bridge Section - Warmer background */}
+      <section className="section-padding-lg" style={{ backgroundColor: '#EBE9E4' }}>
         <div className="max-w-4xl mx-auto text-center px-6">
           <div className="w-12 h-px bg-bronze mx-auto mb-12"></div>
           <p className="font-serif text-h2 text-charcoal leading-snug">
@@ -100,12 +118,12 @@ const LandingPage = () => {
             </h2>
           </div>
 
-          {/* Three Column Grid */}
-          <div className="grid md:grid-cols-3 gap-0">
+          {/* Three Column Grid with Dividers */}
+          <div className="grid md:grid-cols-3">
             {/* Column 1 */}
-            <div className="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-bronze/30">
-              <div className="w-12 h-12 rounded-full border border-bronze/50 flex items-center justify-center mb-8">
-                <Eye className="w-5 h-5 text-charcoal/70" />
+            <div className="p-8 lg:p-12 md:border-r border-bronze">
+              <div className="w-12 h-12 rounded-full border border-bronze flex items-center justify-center mb-8">
+                <Eye className="w-5 h-5 text-bronze" />
               </div>
               <h3 className="font-serif text-h3 text-charcoal mb-4">
                 The Strategic Audit
@@ -116,9 +134,9 @@ const LandingPage = () => {
             </div>
 
             {/* Column 2 */}
-            <div className="p-8 lg:p-12 border-b md:border-b-0 md:border-r border-bronze/30">
-              <div className="w-12 h-12 rounded-full border border-bronze/50 flex items-center justify-center mb-8">
-                <LayoutGrid className="w-5 h-5 text-charcoal/70" />
+            <div className="p-8 lg:p-12 md:border-r border-bronze border-t md:border-t-0">
+              <div className="w-12 h-12 rounded-full border border-bronze flex items-center justify-center mb-8">
+                <LayoutGrid className="w-5 h-5 text-bronze" />
               </div>
               <h3 className="font-serif text-h3 text-charcoal mb-4">
                 Intelligent Architecture
@@ -129,9 +147,9 @@ const LandingPage = () => {
             </div>
 
             {/* Column 3 */}
-            <div className="p-8 lg:p-12">
-              <div className="w-12 h-12 rounded-full border border-bronze/50 flex items-center justify-center mb-8">
-                <CircleDot className="w-5 h-5 text-charcoal/70" />
+            <div className="p-8 lg:p-12 border-t md:border-t-0">
+              <div className="w-12 h-12 rounded-full border border-bronze flex items-center justify-center mb-8">
+                <CircleDot className="w-5 h-5 text-bronze" />
               </div>
               <h3 className="font-serif text-h3 text-charcoal mb-4">
                 Change Management
@@ -158,13 +176,13 @@ const LandingPage = () => {
           </div>
 
           {/* Bento Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Card 1 - Large */}
             <div className="lg:col-span-2 group cursor-pointer">
-              <div className="aspect-[16/9] bg-charcoal/5 rounded-lg overflow-hidden mb-6 relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-charcoal/10 to-transparent"></div>
+              <div className="aspect-[4/3] bg-charcoal/8 rounded-lg overflow-hidden mb-6 relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/20 to-transparent group-hover:from-charcoal/30 transition-all"></div>
                 <div className="absolute bottom-6 left-6">
-                  <span className="font-sans text-xs tracking-widest text-charcoal/50 uppercase">
+                  <span className="font-sans text-xs tracking-widest text-charcoal/60 uppercase">
                     Mining & Resources
                   </span>
                 </div>
@@ -179,10 +197,10 @@ const LandingPage = () => {
 
             {/* Card 2 */}
             <div className="group cursor-pointer">
-              <div className="aspect-[4/3] bg-charcoal/5 rounded-lg overflow-hidden mb-6 relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-charcoal/10 to-transparent"></div>
+              <div className="aspect-[4/3] bg-charcoal/8 rounded-lg overflow-hidden mb-6 relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/20 to-transparent group-hover:from-charcoal/30 transition-all"></div>
                 <div className="absolute bottom-6 left-6">
-                  <span className="font-sans text-xs tracking-widest text-charcoal/50 uppercase">
+                  <span className="font-sans text-xs tracking-widest text-charcoal/60 uppercase">
                     Financial Services
                   </span>
                 </div>
@@ -197,10 +215,10 @@ const LandingPage = () => {
 
             {/* Card 3 */}
             <div className="group cursor-pointer">
-              <div className="aspect-[4/3] bg-charcoal/5 rounded-lg overflow-hidden mb-6 relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-charcoal/10 to-transparent"></div>
+              <div className="aspect-[4/3] bg-charcoal/8 rounded-lg overflow-hidden mb-6 relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/20 to-transparent group-hover:from-charcoal/30 transition-all"></div>
                 <div className="absolute bottom-6 left-6">
-                  <span className="font-sans text-xs tracking-widest text-charcoal/50 uppercase">
+                  <span className="font-sans text-xs tracking-widest text-charcoal/60 uppercase">
                     Enterprise
                   </span>
                 </div>
@@ -215,10 +233,10 @@ const LandingPage = () => {
 
             {/* Card 4 */}
             <div className="lg:col-span-2 group cursor-pointer">
-              <div className="aspect-[16/9] bg-charcoal/5 rounded-lg overflow-hidden mb-6 relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-charcoal/10 to-transparent"></div>
+              <div className="aspect-[4/3] bg-charcoal/8 rounded-lg overflow-hidden mb-6 relative">
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/20 to-transparent group-hover:from-charcoal/30 transition-all"></div>
                 <div className="absolute bottom-6 left-6">
-                  <span className="font-sans text-xs tracking-widest text-charcoal/50 uppercase">
+                  <span className="font-sans text-xs tracking-widest text-charcoal/60 uppercase">
                     Insurance
                   </span>
                 </div>
