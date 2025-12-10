@@ -16,80 +16,158 @@ const LandingPage = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <section id="hero" className="relative min-h-screen flex items-center justify-center">
+      <section id="hero" style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {/* Background Image */}
         <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroBoardroom})` }}
-        />
-        
-        {/* Cinematic Scrim - 85% black on RIGHT, 40% at center, transparent on LEFT */}
-        <div 
-          className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(to left, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%)'
+          style={{ 
+            position: 'absolute', 
+            inset: 0, 
+            backgroundImage: `url(${heroBoardroom})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
           }}
         />
         
-        {/* Content Container - Vertically Centered, Anchored to RIGHT 50% */}
-        <div className="relative z-10 w-full flex items-center justify-end" style={{ minHeight: 'calc(100vh - 80px)', paddingTop: '80px' }}>
-          <div className="w-full md:w-1/2 px-8 lg:px-14 xl:px-20 flex flex-col justify-center text-left">
+        {/* FORCED Scrim Gradient - 90% black on RIGHT, 60% at center, transparent on LEFT */}
+        <div 
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, transparent 100%)',
+            zIndex: 1
+          }}
+        />
+        
+        {/* Content Container - FORCED to RIGHT 50%, vertically centered */}
+        <div style={{ 
+          position: 'relative', 
+          zIndex: 10, 
+          width: '100%', 
+          minHeight: 'calc(100vh - 80px)', 
+          paddingTop: '80px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'flex-end'
+        }}>
+          <div style={{ 
+            width: '50%',
+            paddingLeft: '56px',
+            paddingRight: '80px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'flex-start',
+            textAlign: 'left'
+          }}>
             {/* Eyebrow */}
-            <p className="font-sans text-sm tracking-[0.2em] uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards', color: 'rgba(255,255,255,0.75)' }}>
+            <p style={{ 
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '14px',
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              marginBottom: '32px',
+              color: 'rgba(255,255,255,0.75)'
+            }}>
               Executive Strategy & Transformation
             </p>
             
-            {/* Headline - Semi-bold (600), tight line-height (1.1), Left-aligned */}
-            <h1 className="font-serif mb-8 animate-fade-in opacity-0 text-left" style={{ 
-              animationDelay: '0.2s', 
-              animationFillMode: 'forwards',
+            {/* Headline - FORCED Semi-bold (600), tight line-height, text-shadow */}
+            <h1 style={{ 
+              fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: 'clamp(40px, 5.5vw, 72px)',
               fontWeight: 600,
               lineHeight: 1.1,
-              color: '#FFFFFF'
+              color: '#FFFFFF',
+              marginBottom: '32px',
+              textAlign: 'left',
+              textShadow: '0px 4px 20px rgba(0,0,0,0.5)'
             }}>
               Strategic<br />
               Transformation.<br />
               <span style={{ color: 'rgba(255,255,255,0.85)' }}>Intelligently Executed.</span>
             </h1>
             
-            {/* Subheadline - Pure white, left-aligned */}
-            <p className="font-sans text-lg max-w-md mb-12 leading-relaxed animate-fade-in opacity-0 text-left" style={{ animationDelay: '0.3s', animationFillMode: 'forwards', color: '#FFFFFF' }}>
+            {/* Subheadline - Pure white */}
+            <p style={{ 
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '18px',
+              lineHeight: 1.7,
+              color: '#FFFFFF',
+              maxWidth: '400px',
+              marginBottom: '48px',
+              textAlign: 'left'
+            }}>
               Bridging the gap between executive vision and operational reality.<br />
-              <span className="font-semibold">Susan H. Read, MBA.</span>
+              <span style={{ fontWeight: 600 }}>Susan H. Read, MBA.</span>
             </p>
             
-            {/* CTA with hover lift effect */}
-            <div className="animate-fade-in opacity-0 text-left" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill font-sans text-sm tracking-wide transition-all shadow-button font-medium hover:-translate-y-0.5"
-                style={{ backgroundColor: '#FFFFFF', color: '#000000' }}
-              >
-                Consult on Strategy
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
-            </div>
+            {/* CTA Button */}
+            <button 
+              onClick={() => scrollToSection('contact')}
+              style={{ 
+                backgroundColor: '#FFFFFF',
+                color: '#000000',
+                padding: '16px 32px',
+                borderRadius: '999px',
+                fontSize: '14px',
+                fontWeight: 500,
+                fontFamily: "'Inter', sans-serif",
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '12px',
+                cursor: 'pointer',
+                border: 'none',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
+                transition: 'transform 0.2s ease'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+              onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+            >
+              Consult on Strategy
+              <span>→</span>
+            </button>
           </div>
         </div>
         
         {/* Social Proof - Client Logos at bottom right */}
-        <div className="absolute bottom-0 right-0 z-10 w-full md:w-1/2">
-          <div className="px-8 lg:px-14 xl:px-20 pb-10">
-            <div className="pt-8 border-t border-white/20 animate-fade-in opacity-0" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
-              <p className="font-sans text-xs tracking-[0.15em] text-white/60 uppercase mb-5">
-                Trusted by Industry Leaders
-              </p>
-              <div className="flex flex-wrap items-center gap-6 lg:gap-10">
-                {['Teck', 'Central 1', 'Ledcor', 'ICBC', 'Artemis Gold'].map((logo) => (
-                  <span 
-                    key={logo} 
-                    className="font-sans text-sm tracking-wide text-white/50 hover:text-white/70 transition-colors"
-                  >
-                    {logo}
-                  </span>
-                ))}
-              </div>
+        <div style={{ 
+          position: 'absolute', 
+          bottom: 0, 
+          right: 0, 
+          width: '50%', 
+          zIndex: 10,
+          paddingLeft: '56px',
+          paddingRight: '80px',
+          paddingBottom: '40px'
+        }}>
+          <div style={{ 
+            paddingTop: '32px', 
+            borderTop: '1px solid rgba(255,255,255,0.2)'
+          }}>
+            <p style={{ 
+              fontFamily: "'Inter', sans-serif",
+              fontSize: '12px',
+              letterSpacing: '0.15em',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.6)',
+              marginBottom: '20px'
+            }}>
+              Trusted by Industry Leaders
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '40px' }}>
+              {['Teck', 'Central 1', 'Ledcor', 'ICBC', 'Artemis Gold'].map((logo) => (
+                <span 
+                  key={logo} 
+                  style={{ 
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: '14px',
+                    letterSpacing: '0.025em',
+                    color: 'rgba(255,255,255,0.5)'
+                  }}
+                >
+                  {logo}
+                </span>
+              ))}
             </div>
           </div>
         </div>
