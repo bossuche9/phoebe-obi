@@ -23,64 +23,66 @@ const LandingPage = () => {
           style={{ backgroundImage: `url(${heroBoardroom})` }}
         />
         
-        {/* Gradient Overlay - transparent left, dark right */}
+        {/* Gradient Overlay - Dark on RIGHT (where text is), transparent on LEFT (table visible) */}
         <div 
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.65) 70%, rgba(0,0,0,0.75) 100%)'
+            background: 'linear-gradient(to left, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 30%, rgba(0,0,0,0) 50%)'
           }}
         />
         
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
-          {/* Content positioned on the right 50% */}
-          <div className="ml-auto w-full md:w-1/2 text-left">
-            {/* Eyebrow */}
-            <p className="font-sans text-sm tracking-[0.2em] text-white/60 uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
-              Executive Strategy & Transformation
-            </p>
-            
-            {/* Headline - 20% larger, authoritative */}
-            <h1 className="font-serif text-white mb-8 animate-fade-in opacity-0 leading-[1.05]" style={{ 
-              animationDelay: '0.2s', 
-              animationFillMode: 'forwards',
-              fontSize: 'clamp(43px, 6vw, 77px)'
-            }}>
-              Strategic<br />
-              Transformation.<br />
-              <span className="text-white/80">Intelligently Executed.</span>
-            </h1>
-            
-            {/* Subheadline */}
-            <p className="font-sans text-lg text-white/70 max-w-lg mb-12 leading-relaxed animate-fade-in opacity-0" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
-              Bridging the gap between executive vision and operational reality.<br />
-              <span className="font-medium text-white">Susan H. Read, MBA.</span>
-            </p>
-            
-            {/* CTA */}
-            <div className="animate-fade-in opacity-0" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill bg-white text-charcoal font-sans text-sm tracking-wide hover:bg-white/90 transition-all shadow-button"
-              >
-                Consult on Strategy
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </button>
+        {/* Content Container - Anchored to RIGHT 50% */}
+        <div className="relative z-10 w-full min-h-screen flex items-center">
+          <div className="w-full flex justify-end">
+            <div className="w-full md:w-1/2 px-6 lg:px-12 xl:px-16 text-left">
+              {/* Eyebrow */}
+              <p className="font-sans text-sm tracking-[0.2em] text-white/60 uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
+                Executive Strategy & Transformation
+              </p>
+              
+              {/* Headline - 20% larger, authoritative */}
+              <h1 className="font-serif text-white mb-8 animate-fade-in opacity-0 leading-[1.05]" style={{ 
+                animationDelay: '0.2s', 
+                animationFillMode: 'forwards',
+                fontSize: 'clamp(40px, 5.5vw, 72px)'
+              }}>
+                Strategic<br />
+                Transformation.<br />
+                <span className="text-white/80">Intelligently Executed.</span>
+              </h1>
+              
+              {/* Subheadline */}
+              <p className="font-sans text-lg text-white/70 max-w-md mb-12 leading-relaxed animate-fade-in opacity-0" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
+                Bridging the gap between executive vision and operational reality.<br />
+                <span className="font-medium text-white">Susan H. Read, MBA.</span>
+              </p>
+              
+              {/* CTA */}
+              <div className="animate-fade-in opacity-0" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
+                <button 
+                  onClick={() => scrollToSection('contact')}
+                  className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill bg-white text-charcoal font-sans text-sm tracking-wide hover:bg-white/90 transition-all shadow-button font-medium"
+                >
+                  Consult on Strategy
+                  <span className="group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
         
-        {/* Social Proof - Client Logos at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 z-10">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-12">
-            <div className="pt-8 border-t border-white/10 animate-fade-in opacity-0" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
-              <p className="font-sans text-xs tracking-[0.15em] text-white/40 uppercase mb-6">
+        {/* Social Proof - Client Logos at bottom right */}
+        <div className="absolute bottom-0 right-0 z-10 w-full md:w-1/2">
+          <div className="px-6 lg:px-12 xl:px-16 pb-12">
+            <div className="pt-8 border-t border-white/15 animate-fade-in opacity-0" style={{ animationDelay: '0.5s', animationFillMode: 'forwards' }}>
+              <p className="font-sans text-xs tracking-[0.15em] text-white/50 uppercase mb-6">
                 Trusted by Industry Leaders
               </p>
-              <div className="flex flex-wrap items-center gap-8 lg:gap-14">
+              <div className="flex flex-wrap items-center gap-6 lg:gap-10">
                 {['Teck', 'Central 1', 'Ledcor', 'ICBC', 'Artemis Gold'].map((logo) => (
                   <span 
                     key={logo} 
-                    className="font-sans text-sm tracking-wide text-white/30 hover:text-white/50 transition-colors"
+                    className="font-sans text-sm tracking-wide text-white/40 hover:text-white/60 transition-colors"
                   >
                     {logo}
                   </span>
