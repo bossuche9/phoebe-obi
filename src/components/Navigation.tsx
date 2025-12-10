@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -15,16 +15,20 @@ const Navigation = () => {
     <nav 
       className="fixed top-0 left-0 right-0 z-50"
       style={{
-        backgroundColor: '#1A1A1A',
+        backgroundColor: 'rgba(10, 10, 10, 0.6)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
         height: '80px',
       }}
     >
       <div className="h-full max-w-7xl mx-auto px-8 lg:px-12">
         <div className="flex items-center justify-between h-full">
-          {/* Logo - White Bold Serif */}
+          {/* Logo - Pure White, Serif */}
           <button 
             onClick={() => scrollToSection('hero')}
-            className="font-serif text-xl font-semibold tracking-tight text-white hover:text-white/80 transition-colors"
+            className="font-serif text-xl font-semibold tracking-tight hover:opacity-80 transition-opacity"
+            style={{ color: '#FFFFFF' }}
           >
             Susan H. Read
           </button>
@@ -33,26 +37,33 @@ const Navigation = () => {
           <div className="hidden md:flex items-center gap-10">
             <button 
               onClick={() => scrollToSection('methodology')}
-              className="font-sans text-sm text-white/80 hover:text-white transition-colors tracking-wide"
+              className="font-sans text-sm hover:opacity-70 transition-opacity tracking-wide"
+              style={{ color: '#FFFFFF' }}
             >
               Methodology
             </button>
             <button 
               onClick={() => scrollToSection('portfolio')}
-              className="font-sans text-sm text-white/80 hover:text-white transition-colors tracking-wide"
+              className="font-sans text-sm hover:opacity-70 transition-opacity tracking-wide"
+              style={{ color: '#FFFFFF' }}
             >
               Portfolio
             </button>
             <button 
               onClick={() => scrollToSection('about')}
-              className="font-sans text-sm text-white/80 hover:text-white transition-colors tracking-wide"
+              className="font-sans text-sm hover:opacity-70 transition-opacity tracking-wide"
+              style={{ color: '#FFFFFF' }}
             >
               About
             </button>
-            {/* CTA Button - White pill with dark text */}
+            {/* CTA Button - Solid White pill with Black text */}
             <button 
               onClick={() => scrollToSection('contact')}
-              className="font-sans text-sm px-7 py-2.5 rounded-pill bg-white text-charcoal hover:bg-white/90 transition-colors tracking-wide font-medium"
+              className="font-sans text-sm px-7 py-2.5 rounded-pill transition-all font-medium hover:-translate-y-0.5"
+              style={{ 
+                backgroundColor: '#FFFFFF', 
+                color: '#000000' 
+              }}
             >
               Consult
             </button>
@@ -74,31 +85,43 @@ const Navigation = () => {
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div 
-          className="md:hidden border-t border-white/10 py-6 px-8"
-          style={{ backgroundColor: '#1A1A1A' }}
+          className="md:hidden py-6 px-8"
+          style={{ 
+            backgroundColor: 'rgba(10, 10, 10, 0.9)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)'
+          }}
         >
           <div className="flex flex-col gap-4">
             <button 
               onClick={() => scrollToSection('methodology')}
-              className="font-sans text-sm text-white/80 hover:text-white transition-colors tracking-wide py-2 text-left"
+              className="font-sans text-sm hover:opacity-70 transition-opacity tracking-wide py-2 text-left"
+              style={{ color: '#FFFFFF' }}
             >
               Methodology
             </button>
             <button 
               onClick={() => scrollToSection('portfolio')}
-              className="font-sans text-sm text-white/80 hover:text-white transition-colors tracking-wide py-2 text-left"
+              className="font-sans text-sm hover:opacity-70 transition-opacity tracking-wide py-2 text-left"
+              style={{ color: '#FFFFFF' }}
             >
               Portfolio
             </button>
             <button 
               onClick={() => scrollToSection('about')}
-              className="font-sans text-sm text-white/80 hover:text-white transition-colors tracking-wide py-2 text-left"
+              className="font-sans text-sm hover:opacity-70 transition-opacity tracking-wide py-2 text-left"
+              style={{ color: '#FFFFFF' }}
             >
               About
             </button>
             <button 
               onClick={() => scrollToSection('contact')}
-              className="font-sans text-sm px-6 py-2.5 rounded-pill bg-white text-charcoal hover:bg-white/90 transition-colors tracking-wide mt-2 font-medium"
+              className="font-sans text-sm px-6 py-2.5 rounded-pill transition-all mt-2 font-medium"
+              style={{ 
+                backgroundColor: '#FFFFFF', 
+                color: '#000000' 
+              }}
             >
               Consult
             </button>
