@@ -23,46 +23,48 @@ const LandingPage = () => {
           style={{ backgroundImage: `url(${heroBoardroom})` }}
         />
         
-        {/* Stage Lighting Gradient - Strong dark on RIGHT, transparent on LEFT */}
+        {/* Cinematic Scrim - 85% black on RIGHT, 40% at center, transparent on LEFT */}
         <div 
           className="absolute inset-0"
           style={{
-            background: 'linear-gradient(to left, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 80%)'
+            background: 'linear-gradient(to left, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%)'
           }}
         />
         
         {/* Content Container - Vertically Centered, Anchored to RIGHT 50% */}
         <div className="relative z-10 w-full flex items-center justify-end" style={{ minHeight: 'calc(100vh - 80px)', paddingTop: '80px' }}>
-          <div className="w-full md:w-1/2 px-8 lg:px-14 xl:px-20 flex flex-col justify-center">
+          <div className="w-full md:w-1/2 px-8 lg:px-14 xl:px-20 flex flex-col justify-center text-left">
             {/* Eyebrow */}
-            <p className="font-sans text-sm tracking-[0.2em] text-white/70 uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards' }}>
+            <p className="font-sans text-sm tracking-[0.2em] uppercase mb-8 animate-fade-in opacity-0" style={{ animationDelay: '0.1s', animationFillMode: 'forwards', color: 'rgba(255,255,255,0.75)' }}>
               Executive Strategy & Transformation
             </p>
             
-            {/* Headline - Semi-bold (600), tight line-height (1.1) */}
-            <h1 className="font-serif text-white mb-8 animate-fade-in opacity-0" style={{ 
+            {/* Headline - Semi-bold (600), tight line-height (1.1), Left-aligned */}
+            <h1 className="font-serif mb-8 animate-fade-in opacity-0 text-left" style={{ 
               animationDelay: '0.2s', 
               animationFillMode: 'forwards',
               fontSize: 'clamp(40px, 5.5vw, 72px)',
               fontWeight: 600,
-              lineHeight: 1.1
+              lineHeight: 1.1,
+              color: '#FFFFFF'
             }}>
               Strategic<br />
               Transformation.<br />
-              <span className="text-white/85">Intelligently Executed.</span>
+              <span style={{ color: 'rgba(255,255,255,0.85)' }}>Intelligently Executed.</span>
             </h1>
             
-            {/* Subheadline - 100% white, not grey */}
-            <p className="font-sans text-lg text-white max-w-md mb-12 leading-relaxed animate-fade-in opacity-0" style={{ animationDelay: '0.3s', animationFillMode: 'forwards' }}>
+            {/* Subheadline - Pure white, left-aligned */}
+            <p className="font-sans text-lg max-w-md mb-12 leading-relaxed animate-fade-in opacity-0 text-left" style={{ animationDelay: '0.3s', animationFillMode: 'forwards', color: '#FFFFFF' }}>
               Bridging the gap between executive vision and operational reality.<br />
               <span className="font-semibold">Susan H. Read, MBA.</span>
             </p>
             
-            {/* CTA */}
-            <div className="animate-fade-in opacity-0" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
+            {/* CTA with hover lift effect */}
+            <div className="animate-fade-in opacity-0 text-left" style={{ animationDelay: '0.4s', animationFillMode: 'forwards' }}>
               <button 
                 onClick={() => scrollToSection('contact')}
-                className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill bg-white text-charcoal font-sans text-sm tracking-wide hover:bg-white/90 transition-all shadow-button font-medium"
+                className="group inline-flex items-center gap-3 px-8 py-4 rounded-pill font-sans text-sm tracking-wide transition-all shadow-button font-medium hover:-translate-y-0.5"
+                style={{ backgroundColor: '#FFFFFF', color: '#000000' }}
               >
                 Consult on Strategy
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
