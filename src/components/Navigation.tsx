@@ -1,51 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
-import { Menu, X, Phone } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
-
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setIsScrolled(scrollPosition > 40);
-      
-      // Update active section based on scroll position
-      const sections = ['solutions', 'why-us', 'who-for', 'transformation', 'cta'];
-      let currentSection = '';
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            currentSection = section;
-          }
-        }
-      }
-      setActiveSection(currentSection);
+      setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
-    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = (href: string) => {
+  const scrollToSection = (sectionId: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleCTAClick = () => {
-    setIsMobileMenuOpen(false);
-    const element = document.querySelector('#cta');
+    const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
@@ -53,94 +22,90 @@ const Navigation = () => {
 
   return (
     <nav 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'shadow-soft' 
-            : 'bg-transparent'
-        }`}
-        style={{
-          backgroundColor: isScrolled ? 'hsl(var(--ink))' : 'transparent'
-        }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-alabaster/95 backdrop-blur-sm border-b border-bronze/20' 
+          : 'bg-transparent'
+      }`}
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between py-4 md:py-5">
-          {/* Brand */}
-            <div className="text-white font-bold text-xl tracking-wide">
-              Phoebe AI Solutions
-            </div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="flex items-center justify-between h-20">
+          {/* Logo */}
+          <button 
+            onClick={() => scrollToSection('hero')}
+            className="font-serif text-xl tracking-tight text-charcoal hover:text-charcoal/70 transition-colors"
+          >
+            Susan H. Read
+          </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {[
-              { label: "AI Solutions", href: "#solutions" },
-              { label: "Why Phoebe AI", href: "#why-us" },
-              { label: "Who It's For", href: "#who-for" },
-              { label: "Results", href: "#transformation" }
-            ].map((item) => (
-              <button
-                key={item.href}
-                onClick={() => handleNavClick(item.href)}
-                className={`transition-colors duration-200 font-medium ${
-                  activeSection === item.href.substring(1) ? 'text-white' : 'text-white/85 hover:text-white'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-            
-            <Button 
-              onClick={handleCTAClick}
-              size="default"
-              className="bg-primary text-white hover:bg-primary-dark shadow-button rounded-[22px]"
+          {/* Desktop Navigation Links */}
+          <div className="hidden md:flex items-center gap-10">
+            <button 
+              onClick={() => scrollToSection('methodology')}
+              className="font-sans text-sm text-charcoal/70 hover:text-charcoal transition-colors tracking-wide"
             >
-            <Phone className="mr-2 h-4 w-4" />
-            Book Free Pipeline Audit
-            </Button>
+              Methodology
+            </button>
+            <button 
+              onClick={() => scrollToSection('portfolio')}
+              className="font-sans text-sm text-charcoal/70 hover:text-charcoal transition-colors tracking-wide"
+            >
+              Portfolio
+            </button>
+            <button 
+              onClick={() => scrollToSection('about')}
+              className="font-sans text-sm text-charcoal/70 hover:text-charcoal transition-colors tracking-wide"
+            >
+              About
+            </button>
+            <button 
+              onClick={() => scrollToSection('contact')}
+              className="font-sans text-sm px-6 py-2.5 rounded-pill bg-charcoal text-cream hover:bg-charcoal/90 transition-colors tracking-wide"
+            >
+              Consult
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
+          <button 
+            className="md:hidden p-2"
+            aria-label="Menu"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-white p-2"
           >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <div className={`w-6 h-0.5 bg-charcoal mb-1.5 transition-all ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+            <div className={`w-6 h-0.5 bg-charcoal mb-1.5 transition-all ${isMobileMenuOpen ? 'opacity-0' : ''}`}></div>
+            <div className={`w-4 h-0.5 bg-charcoal transition-all ${isMobileMenuOpen ? '-rotate-45 -translate-y-2 w-6' : ''}`}></div>
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden backdrop-blur-md border-t border-white/10"
-               style={{ backgroundColor: 'hsl(var(--ink) / 0.95)' }}>
-            <div className="py-4 space-y-2">
-               {[
-                { label: "AI Solutions", href: "#solutions" },
-                { label: "Why Phoebe AI", href: "#why-us" },
-                { label: "Who It's For", href: "#who-for" },
-                { label: "Results", href: "#transformation" }
-               ].map((item) => (
-                <button
-                  key={item.href}
-                  onClick={() => handleNavClick(item.href)}
-                  className={`block w-full text-left px-4 py-3 transition-all duration-200 ${
-                    activeSection === item.href.substring(1) 
-                      ? 'text-white bg-white/5' 
-                      : 'text-white/85 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-              
-              <div className="px-4 py-2">
-                <Button 
-                  onClick={handleCTAClick}
-                  size="default"
-                  className="w-full bg-primary text-white hover:bg-primary-dark shadow-button rounded-[22px]"
-                >
-              <Phone className="mr-2 h-4 w-4" />
-              Book Free Pipeline Audit
-                </Button>
-              </div>
+          <div className="md:hidden bg-alabaster border-t border-bronze/20 py-6">
+            <div className="flex flex-col gap-4">
+              <button 
+                onClick={() => scrollToSection('methodology')}
+                className="font-sans text-sm text-charcoal/70 hover:text-charcoal transition-colors tracking-wide py-2"
+              >
+                Methodology
+              </button>
+              <button 
+                onClick={() => scrollToSection('portfolio')}
+                className="font-sans text-sm text-charcoal/70 hover:text-charcoal transition-colors tracking-wide py-2"
+              >
+                Portfolio
+              </button>
+              <button 
+                onClick={() => scrollToSection('about')}
+                className="font-sans text-sm text-charcoal/70 hover:text-charcoal transition-colors tracking-wide py-2"
+              >
+                About
+              </button>
+              <button 
+                onClick={() => scrollToSection('contact')}
+                className="font-sans text-sm px-6 py-2.5 rounded-pill bg-charcoal text-cream hover:bg-charcoal/90 transition-colors tracking-wide mt-2"
+              >
+                Consult
+              </button>
             </div>
           </div>
         )}
