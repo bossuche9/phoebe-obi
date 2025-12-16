@@ -168,50 +168,126 @@ const LandingPage = () => {
           fontSize: 'clamp(26px,3vw,36px)',
           color: '#0B0C0E'
         }} className="text-center mb-16 text-slate-200 font-bold text-4xl">
-            AI-Powered Recruiting Solutions
+            AI-Powered Solutions
           </h2>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[{
-            icon: Bot,
-            title: "AI SDR Outreach",
-            desc: "Automated, personalized multi-channel outreach to candidates and clients → booked calls and appointments."
-          }, {
-            icon: UserCheck,
-            title: "Smart Candidate Screening",
-            desc: "AI parses resumes, scores against job criteria, and delivers shortlists of the top 10%."
-          }, {
-            icon: Repeat,
-            title: "Engagement & Retention Engine",
-            desc: "Automated reminders and follow-up sequences reduce ghosting and drop-offs."
-          }, {
-            icon: BarChart3,
-            title: "Predictive Insights Dashboard",
-            desc: "Live analytics predict time-to-fill, placement likelihood, and at-risk hires."
-          }].map((solution, index) => <Card key={index} className="shadow-elevated bg-white border border-divider rounded-lg">
-                <CardContent className="p-8 text-center space-y-6">
-                  <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                    <solution.icon className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 style={{
+          {/* AI-Powered Management Suite */}
+          <div className="mb-16">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                <Workflow className="h-6 w-6 text-primary" />
+              </div>
+              <h3 style={{
                 fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
-                fontWeight: 900,
-                fontSize: '20px',
-                color: 'hsl(var(--black))'
+                fontWeight: 800,
+                fontSize: '22px',
+                color: '#0B0C0E'
               }}>
-                    {solution.title}
-                  </h3>
-                  <p style={{
+                AI-Powered Management Suite
+              </h3>
+            </div>
+            <Card className="shadow-elevated bg-white border border-divider rounded-lg">
+              <CardContent className="p-8">
+                <p style={{
+                  fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
+                  fontWeight: 400,
+                  lineHeight: 1.6,
+                  fontSize: '16px',
+                  color: 'hsl(var(--muted-foreground))'
+                }}>
+                  Comprehensive AI-driven management tools that streamline operations, enhance decision-making, and automate administrative workflows across your organization.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* AI-Powered HRM Process & Skills */}
+          <div className="mb-16">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                <Users className="h-6 w-6 text-primary" />
+              </div>
+              <h3 style={{
                 fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
-                fontWeight: 400,
-                lineHeight: 1.6,
-                fontSize: '14px',
-                color: 'hsl(var(--muted-foreground))'
+                fontWeight: 800,
+                fontSize: '22px',
+                color: '#0B0C0E'
               }}>
-                    {solution.desc}
-                  </p>
-                </CardContent>
-              </Card>)}
+                AI-Powered HRM Process & Skills
+              </h3>
+            </div>
+            <Card className="shadow-elevated bg-white border border-divider rounded-lg">
+              <CardContent className="p-8">
+                <p style={{
+                  fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
+                  fontWeight: 400,
+                  lineHeight: 1.6,
+                  fontSize: '16px',
+                  color: 'hsl(var(--muted-foreground))'
+                }}>
+                  AI-enhanced human resource management that optimizes employee development, skills tracking, performance management, and workforce planning.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* AI-Powered Recruitment & Talent Placement */}
+          <div>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                <UserPlus className="h-6 w-6 text-primary" />
+              </div>
+              <h3 style={{
+                fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
+                fontWeight: 800,
+                fontSize: '22px',
+                color: '#0B0C0E'
+              }}>
+                AI-Powered Recruitment & Talent Placement
+              </h3>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[{
+              icon: Bot,
+              title: "AI SDR Outreach",
+              desc: "Automated, personalized multi-channel outreach to candidates and clients → booked calls and appointments."
+            }, {
+              icon: UserCheck,
+              title: "Smart Candidate Screening",
+              desc: "AI parses resumes, scores against job criteria, and delivers shortlists of the top 10%."
+            }, {
+              icon: Repeat,
+              title: "Engagement & Retention Engine",
+              desc: "Automated reminders and follow-up sequences reduce ghosting and drop-offs."
+            }, {
+              icon: BarChart3,
+              title: "Predictive Insights Dashboard",
+              desc: "Live analytics predict time-to-fill, placement likelihood, and at-risk hires."
+            }].map((solution, index) => <Card key={index} className="shadow-elevated bg-white border border-divider rounded-lg">
+                  <CardContent className="p-6 text-center space-y-4">
+                    <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                      <solution.icon className="h-7 w-7 text-primary" />
+                    </div>
+                    <h4 style={{
+                  fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
+                  fontWeight: 700,
+                  fontSize: '16px',
+                  color: 'hsl(var(--black))'
+                }}>
+                      {solution.title}
+                    </h4>
+                    <p style={{
+                  fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
+                  fontWeight: 400,
+                  lineHeight: 1.5,
+                  fontSize: '13px',
+                  color: 'hsl(var(--muted-foreground))'
+                }}>
+                      {solution.desc}
+                    </p>
+                  </CardContent>
+                </Card>)}
+            </div>
           </div>
         </div>
       </section>
