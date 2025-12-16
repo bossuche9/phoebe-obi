@@ -168,24 +168,27 @@ const LandingPage = () => {
           fontSize: 'clamp(26px,3vw,36px)',
           color: '#0B0C0E'
         }} className="text-center mb-16 text-slate-200 font-bold text-4xl">
-            AI-Powered Solutions
+            AI-Powered Recruiting Solutions
           </h2>
           
-          {/* Main Solution Categories */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[{
-              icon: Brain,
-              title: "Management Suite",
-              desc: "AI-driven management tools for strategic decision-making, workflow optimization, and organizational intelligence."
-            }, {
-              icon: Users,
-              title: "HRM Process & Skills",
-              desc: "Streamline human resource management with AI-powered process automation, skills assessment, and workforce analytics."
-            }, {
-              icon: UserPlus,
-              title: "Recruitment & Talent Placement",
-              desc: "End-to-end AI automation for candidate sourcing, screening, engagement, and placement optimization."
-            }].map((solution, index) => <Card key={index} className="shadow-elevated bg-white border border-divider rounded-lg">
+            icon: Bot,
+            title: "AI SDR Outreach",
+            desc: "Automated, personalized multi-channel outreach to candidates and clients → booked calls and appointments."
+          }, {
+            icon: UserCheck,
+            title: "Smart Candidate Screening",
+            desc: "AI parses resumes, scores against job criteria, and delivers shortlists of the top 10%."
+          }, {
+            icon: Repeat,
+            title: "Engagement & Retention Engine",
+            desc: "Automated reminders and follow-up sequences reduce ghosting and drop-offs."
+          }, {
+            icon: BarChart3,
+            title: "Predictive Insights Dashboard",
+            desc: "Live analytics predict time-to-fill, placement likelihood, and at-risk hires."
+          }].map((solution, index) => <Card key={index} className="shadow-elevated bg-white border border-divider rounded-lg">
                 <CardContent className="p-8 text-center space-y-6">
                   <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
                     <solution.icon className="h-8 w-8 text-primary" />
@@ -209,60 +212,6 @@ const LandingPage = () => {
                   </p>
                 </CardContent>
               </Card>)}
-          </div>
-
-          {/* Recruitment & Talent Placement Sub-Features */}
-          <div className="mt-8">
-            <h3 className="text-center mb-10" style={{
-              fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
-              fontWeight: 700,
-              fontSize: '22px',
-              color: '#0B0C0E'
-            }}>
-              Recruitment & Talent Placement Features
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[{
-                icon: Bot,
-                title: "AI SDR Outreach",
-                desc: "Automated, personalized multi-channel outreach to candidates and clients → booked calls and appointments."
-              }, {
-                icon: UserCheck,
-                title: "Smart Candidate Screening",
-                desc: "AI parses resumes, scores against job criteria, and delivers shortlists of the top 10%."
-              }, {
-                icon: Repeat,
-                title: "Engagement & Retention Engine",
-                desc: "Automated reminders and follow-up sequences reduce ghosting and drop-offs."
-              }, {
-                icon: BarChart3,
-                title: "Predictive Insights Dashboard",
-                desc: "Live analytics predict time-to-fill, placement likelihood, and at-risk hires."
-              }].map((feature, index) => <Card key={index} className="shadow-md bg-slate-50 border border-slate-200 rounded-lg">
-                  <CardContent className="p-6 text-center space-y-4">
-                    <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center mx-auto">
-                      <feature.icon className="h-6 w-6 text-primary" />
-                    </div>
-                    <h4 style={{
-                  fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
-                  fontWeight: 700,
-                  fontSize: '16px',
-                  color: 'hsl(var(--black))'
-                }}>
-                      {feature.title}
-                    </h4>
-                    <p style={{
-                  fontFamily: 'Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial',
-                  fontWeight: 400,
-                  lineHeight: 1.5,
-                  fontSize: '13px',
-                  color: 'hsl(var(--muted-foreground))'
-                }}>
-                      {feature.desc}
-                    </p>
-                  </CardContent>
-                </Card>)}
-            </div>
           </div>
         </div>
       </section>
