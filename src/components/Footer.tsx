@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Phone, ArrowRight } from 'lucide-react';
+import logo from '@/assets/phoebe-logo.png.asset.json';
 
 const Footer = () => {
   const handleNavClick = (href: string) => {
@@ -23,9 +24,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="text-white font-bold text-2xl tracking-wide mb-4">
-              Phoebe AI Solutions
-            </div>
+            <img src={logo.url} alt="Phoebe AI Solutions" className="h-16 w-auto bg-white rounded-md p-2 mb-4" />
             <p className="text-white/80 leading-relaxed">
               AI-powered recruiting workflows that help staffing firms double candidate pipelines, reduce time-to-fill, and win more client contracts.
             </p>
