@@ -55,19 +55,14 @@ const Navigation = () => {
   return (
     <nav 
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'shadow-soft' 
-            : 'bg-transparent'
+          isScrolled ? 'bg-white shadow-soft' : 'bg-white/90 backdrop-blur-md'
         }`}
-        style={{
-          backgroundColor: isScrolled ? 'hsl(var(--ink))' : 'transparent'
-        }}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between py-4 md:py-5">
+        <div className="flex items-center justify-between py-3 md:py-4">
           {/* Brand */}
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center">
-              <img src={logo.url} alt="Phoebe AI Solutions" className="h-12 md:h-14 w-auto" />
+              <img src={logo.url} alt="Phoebe AI Solutions" className="h-14 md:h-16 w-auto" />
             </button>
 
           {/* Desktop Navigation */}
@@ -82,7 +77,7 @@ const Navigation = () => {
                 key={item.href}
                 onClick={() => handleNavClick(item.href)}
                 className={`transition-colors duration-200 font-medium ${
-                  activeSection === item.href.substring(1) ? 'text-white' : 'text-white/85 hover:text-white'
+                  activeSection === item.href.substring(1) ? 'text-primary' : 'text-ink/80 hover:text-primary'
                 }`}
               >
                 {item.label}
@@ -102,16 +97,16 @@ const Navigation = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-white p-2"
+            className="md:hidden text-ink p-2"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
+
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden backdrop-blur-md border-t border-white/10"
-               style={{ backgroundColor: 'hsl(var(--ink) / 0.95)' }}>
+          <div className="md:hidden bg-white border-t border-divider">
             <div className="py-4 space-y-2">
                {[
                 { label: "AI Solutions", href: "#solutions" },
@@ -124,8 +119,8 @@ const Navigation = () => {
                   onClick={() => handleNavClick(item.href)}
                   className={`block w-full text-left px-4 py-3 transition-all duration-200 ${
                     activeSection === item.href.substring(1) 
-                      ? 'text-white bg-white/5' 
-                      : 'text-white/85 hover:text-white hover:bg-white/10'
+                      ? 'text-primary bg-primary/5' 
+                      : 'text-ink/80 hover:text-primary hover:bg-primary/5'
                   }`}
                 >
                   {item.label}
