@@ -67,7 +67,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between py-4 md:py-5">
           {/* Brand */}
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center">
-              <img src={logo.url} alt="Phoebe AI Solutions" className="h-12 md:h-14 w-auto bg-white rounded-md p-1" />
+              <img src={logo.url} alt="Phoebe AI Solutions" className="h-12 md:h-14 w-auto" />
             </button>
 
           {/* Desktop Navigation */}
