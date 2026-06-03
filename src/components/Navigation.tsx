@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Phone } from 'lucide-react';
+import logo from '@/assets/phoebe-logo.png.asset.json';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -65,9 +66,9 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between py-4 md:py-5">
           {/* Brand */}
-            <div className="text-white font-bold text-xl tracking-wide">
-              Phoebe AI Solutions
-            </div>
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center">
+              <img src={logo.url} alt="Phoebe AI Solutions" className="h-12 md:h-14 w-auto bg-white rounded-md p-1" />
+            </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
