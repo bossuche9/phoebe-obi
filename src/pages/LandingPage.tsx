@@ -9,6 +9,7 @@ import aiDashboard from "@/assets/ai-recruiting-dashboard.jpg";
 import aiScreening from "@/assets/ai-screening-automation.jpg";
 import recruitingAnalytics from "@/assets/recruitment-analytics.jpg";
 import recruitingSuccess from "@/assets/recruiting-success.jpg";
+import podcastBanner from "@/assets/talk-to-phoebe-podcast.png.asset.json";
 const LandingPage = () => {
   return <div className="min-h-screen">
       <Navigation />
@@ -428,6 +429,55 @@ const LandingPage = () => {
                 </div>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Podcast Section */}
+      <section id="podcast" className="px-6 md:px-8 relative" style={{
+        background: 'linear-gradient(180deg, #0B1437 0%, #1a1f4d 100%)',
+        paddingTop: '88px',
+        paddingBottom: '88px'
+      }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="uppercase tracking-[0.3em] text-amber-400 text-sm font-semibold mb-4">
+              Tune In
+            </p>
+            <h2 className="text-white mb-4" style={{
+              fontFamily: 'Inter, system-ui, sans-serif',
+              fontWeight: 900,
+              lineHeight: 1.1,
+              fontSize: 'clamp(28px,3.5vw,42px)'
+            }}>
+              Listen to the <span className="text-amber-400">Talk to Phoebe</span> Podcast
+            </h2>
+            <p className="text-white/80 max-w-2xl mx-auto text-lg">
+              Real conversations. Real insight. Real impact. Join Phoebe for candid discussions on leadership, communication, teamwork, and growth.
+            </p>
+          </div>
+
+          <a
+            href="https://www.youtube.com/@PHOEBEOBI"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-2xl overflow-hidden shadow-2xl ring-1 ring-amber-400/30 hover:ring-amber-400/60 transition-all duration-300 hover:scale-[1.01] max-w-5xl mx-auto"
+          >
+            <img
+              src={podcastBanner.url}
+              alt="Talk to Phoebe Podcast — Host Phoebe Obi, Leadership & Communication Expert"
+              className="w-full h-auto block"
+            />
+          </a>
+
+          <div className="flex justify-center mt-10">
+            <Button
+              size="xl"
+              className="bg-red-600 text-white hover:bg-red-700 shadow-button rounded-[22px] px-10 py-4 text-lg font-bold"
+              onClick={() => window.open('https://www.youtube.com/@PHOEBEOBI', '_blank', 'noopener,noreferrer')}
+            >
+              Watch on YouTube @PHOEBEOBI
+            </Button>
           </div>
         </div>
       </section>
