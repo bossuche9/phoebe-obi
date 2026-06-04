@@ -15,7 +15,7 @@ const Navigation = () => {
       setIsScrolled(scrollPosition > 40);
       
       // Update active section based on scroll position
-      const sections = ['solutions', 'why-us', 'who-for', 'transformation', 'cta'];
+      const sections = ['solutions', 'why-us', 'who-for', 'transformation', 'podcast', 'cta'];
       let currentSection = '';
       
       for (const section of sections) {
@@ -71,7 +71,8 @@ const Navigation = () => {
               { label: "AI Solutions", href: "#solutions" },
               { label: "Why Phoebe AI", href: "#why-us" },
               { label: "Who It's For", href: "#who-for" },
-              { label: "Results", href: "#transformation" }
+              { label: "Results", href: "#transformation" },
+              { label: "Podcast", href: "#podcast" }
             ].map((item) => (
               <button
                 key={item.href}
@@ -112,7 +113,8 @@ const Navigation = () => {
                 { label: "AI Solutions", href: "#solutions" },
                 { label: "Why Phoebe AI", href: "#why-us" },
                 { label: "Who It's For", href: "#who-for" },
-                { label: "Results", href: "#transformation" }
+                { label: "Results", href: "#transformation" },
+                { label: "Podcast", href: "#podcast" }
                ].map((item) => (
                 <button
                   key={item.href}

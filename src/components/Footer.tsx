@@ -65,6 +65,12 @@ const Footer = () => {
               >
                 Who It's For
               </button>
+              <button
+                onClick={() => handleNavClick('#podcast')}
+                className="block text-ink/70 hover:text-primary transition-colors"
+              >
+                Podcast
+              </button>
             </div>
           </div>
           
