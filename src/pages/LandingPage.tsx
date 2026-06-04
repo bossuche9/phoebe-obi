@@ -9,6 +9,7 @@ import aiDashboard from "@/assets/ai-recruiting-dashboard.jpg";
 import aiScreening from "@/assets/ai-screening-automation.jpg";
 import recruitingAnalytics from "@/assets/recruitment-analytics.jpg";
 import recruitingSuccess from "@/assets/recruiting-success.jpg";
+import podcastBanner from "@/assets/talk-to-phoebe-podcast.png.asset.json";
 const LandingPage = () => {
   return <div className="min-h-screen">
       <Navigation />
