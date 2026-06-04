@@ -470,6 +470,26 @@ const LandingPage = () => {
             />
           </a>
 
+          <div className="grid md:grid-cols-2 gap-8 mt-14 max-w-6xl mx-auto">
+            {[
+              { id: 'qFMpM-LmT2A', list: 'PLmbVQ5OCQsIY9-7CmaUalkWe2KgZRs6lR', title: 'Featured Series 1' },
+              { id: 'xvjfhJJKYlw', list: 'PLmbVQ5OCQsIZ1JSLnhf3ClQd0mrGLjKXV', title: 'Featured Series 2' }
+            ].map((pl) => (
+              <div key={pl.list} className="rounded-2xl overflow-hidden shadow-2xl ring-1 ring-amber-400/30 bg-black">
+                <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                  <iframe
+                    className="absolute inset-0 w-full h-full"
+                    src={`https://www.youtube.com/embed/${pl.id}?list=${pl.list}`}
+                    title={pl.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
           <div className="flex justify-center mt-10">
             <Button
               size="xl"
@@ -479,6 +499,7 @@ const LandingPage = () => {
               Watch on YouTube @PHOEBEOBI
             </Button>
           </div>
+
         </div>
       </section>
 
